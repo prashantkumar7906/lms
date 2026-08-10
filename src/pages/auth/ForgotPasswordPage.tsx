@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { GraduationCap, ArrowLeft, CheckCircle } from 'lucide-react';
+import { SEOHead } from '../../components/common/SEOHead';
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('');
@@ -16,6 +17,10 @@ export default function ForgotPasswordPage() {
 
   return (
     <div className="min-h-screen flex w-full">
+      <SEOHead
+        title="Reset Password & Account Recovery"
+        description="Reset your EduFlow LMS password securely via email authentication."
+      />
       {/* Left Panel - Branding (Same as Login) */}
       <div className="hidden lg:flex w-[45%] flex-col justify-between p-12 relative overflow-hidden" style={{ backgroundColor: 'var(--bg-surface)' }}>
         <div className="relative z-10">

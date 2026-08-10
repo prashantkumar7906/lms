@@ -1,0 +1,17 @@
+# EduFlow LMS - robots.txt
+# https://eduflow-lms.com
+
+User-agent: *
+Allow: /
+Allow: /privacy-policy
+Allow: /thank-you
+Allow: /login
+Allow: /forgot-password
+
+# Disallow private/authenticated portal sections
+Disallow: /student/
+Disallow: /admin/
+Disallow: /api/
+
+# Sitemap location
+Sitemap: https://eduflow-lms.com/sitemap.xml

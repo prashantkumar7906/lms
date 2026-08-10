@@ -4,37 +4,43 @@ import { Sidebar } from './Sidebar';
 import { Topbar } from './Topbar';
 import { Menu, X } from 'lucide-react';
 
-// Page title mapping
+// Page title mapping with rich breadcrumbs
 const PAGE_TITLES: Record<string, { title: string; breadcrumb?: { label: string; path?: string }[] }> = {
-  '/student/dashboard':    { title: 'Dashboard' },
-  '/student/courses':      { title: 'My Courses' },
-  '/student/assignments':  { title: 'Assignments' },
-  '/student/assessments':  { title: 'Assessments' },
-  '/student/leaderboard':  { title: 'Leaderboard' },
-  '/student/progress':     { title: 'Progress' },
-  '/student/certificates': { title: 'Certificates' },
-  '/student/resources':    { title: 'Resources' },
-  '/student/notifications':{ title: 'Notifications' },
-  '/student/profile':      { title: 'Profile' },
-  '/admin/dashboard':      { title: 'Dashboard' },
-  '/admin/students':       { title: 'Students' },
-  '/admin/courses':        { title: 'Course Management' },
-  '/admin/assignments':    { title: 'Assignments' },
-  '/admin/assessments':    { title: 'Assessments' },
-  '/admin/analytics':      { title: 'Analytics' },
-  '/admin/reports':        { title: 'Reports' },
-  '/admin/notifications':  { title: 'Notifications' },
-  '/admin/settings':       { title: 'Settings' },
+  '/student/dashboard':    { title: 'Student Dashboard', breadcrumb: [{ label: 'Student', path: '/student/dashboard' }, { label: 'Dashboard' }] },
+  '/student/courses':      { title: 'My Courses & Curriculums', breadcrumb: [{ label: 'Student', path: '/student/dashboard' }, { label: 'Courses' }] },
+  '/student/assignments':  { title: 'Assignments & Projects', breadcrumb: [{ label: 'Student', path: '/student/dashboard' }, { label: 'Assignments' }] },
+  '/student/assessments':  { title: 'Assessments & Quizzes', breadcrumb: [{ label: 'Student', path: '/student/dashboard' }, { label: 'Assessments' }] },
+  '/student/leaderboard':  { title: 'Class Leaderboard & Points', breadcrumb: [{ label: 'Student', path: '/student/dashboard' }, { label: 'Leaderboard' }] },
+  '/student/progress':     { title: 'Academic Progress & Analytics', breadcrumb: [{ label: 'Student', path: '/student/dashboard' }, { label: 'Progress' }] },
+  '/student/certificates': { title: 'Accredited Certificates', breadcrumb: [{ label: 'Student', path: '/student/dashboard' }, { label: 'Certificates' }] },
+  '/student/resources':    { title: 'Learning Resources & Downloads', breadcrumb: [{ label: 'Student', path: '/student/dashboard' }, { label: 'Resources' }] },
+  '/student/notifications':{ title: 'Student Notifications', breadcrumb: [{ label: 'Student', path: '/student/dashboard' }, { label: 'Notifications' }] },
+  '/student/profile':      { title: 'Student Profile & Settings', breadcrumb: [{ label: 'Student', path: '/student/dashboard' }, { label: 'Profile' }] },
+  
+  '/admin/dashboard':      { title: 'Admin Command Console', breadcrumb: [{ label: 'Admin', path: '/admin/dashboard' }, { label: 'Dashboard' }] },
+  '/admin/students':       { title: 'Student Directory & Cohorts', breadcrumb: [{ label: 'Admin', path: '/admin/dashboard' }, { label: 'Students' }] },
+  '/admin/courses':        { title: 'Course Management & Curriculum Studio', breadcrumb: [{ label: 'Admin', path: '/admin/dashboard' }, { label: 'Courses' }] },
+  '/admin/assignments':    { title: 'Assignment Review & Grading Queue', breadcrumb: [{ label: 'Admin', path: '/admin/dashboard' }, { label: 'Assignments' }] },
+  '/admin/assessments':    { title: 'Assessment & Exam Builder', breadcrumb: [{ label: 'Admin', path: '/admin/dashboard' }, { label: 'Assessments' }] },
+  '/admin/analytics':      { title: 'Institutional Telemetry & Analytics', breadcrumb: [{ label: 'Admin', path: '/admin/dashboard' }, { label: 'Analytics' }] },
+  '/admin/reports':        { title: 'Academic Reports & Exports', breadcrumb: [{ label: 'Admin', path: '/admin/dashboard' }, { label: 'Reports' }] },
+  '/admin/notifications':  { title: 'Broadcast Notifications', breadcrumb: [{ label: 'Admin', path: '/admin/dashboard' }, { label: 'Notifications' }] },
+  '/admin/settings':       { title: 'System & Security Settings', breadcrumb: [{ label: 'Admin', path: '/admin/dashboard' }, { label: 'Settings' }] },
 };
 
 function getPageMeta(pathname: string) {
   // Exact match first
   if (PAGE_TITLES[pathname]) return PAGE_TITLES[pathname];
-  // Partial match
+  // Partial match for course details etc.
   for (const [key, value] of Object.entries(PAGE_TITLES)) {
-    if (pathname.startsWith(key + '/')) return value;
+    if (pathname.startsWith(key + '/')) {
+      return {
+        title: value.title,
+        breadcrumb: [...(value.breadcrumb || []), { label: 'Detail View' }],
+      };
+    }
   }
-  return { title: 'EduFlow LMS' };
+  return { title: 'EduFlow LMS', breadcrumb: [{ label: 'Home', path: '/' }, { label: 'Portal' }] };
 }
 
 export function AppShell() {
@@ -44,6 +50,11 @@ export function AppShell() {
   const location = useLocation();
 
   const pageMeta = getPageMeta(location.pathname);
+
+  // Sync document title on portal routes
+  useEffect(() => {
+    document.title = `${pageMeta.title} | EduFlow LMS`;
+  }, [pageMeta.title]);
 
   useEffect(() => {
     const check = () => setIsMobile(window.innerWidth < 768);

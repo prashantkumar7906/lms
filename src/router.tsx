@@ -2,6 +2,10 @@ import { createBrowserRouter, Navigate } from 'react-router-dom';
 import { ProtectedRoute } from './auth/ProtectedRoute';
 import { AppShell } from './components/layout/AppShell';
 
+// Public Legal & Confirmation Pages
+import PrivacyPolicyPage from './pages/public/PrivacyPolicyPage';
+import ThankYouPage from './pages/public/ThankYouPage';
+
 // Auth pages
 import LoginPageDefault from './pages/auth/LoginPage';
 import ForgotPasswordPageDefault from './pages/auth/ForgotPasswordPage';
@@ -37,7 +41,12 @@ import AdminSettingsDefault from './pages/admin/Settings';
 import { NotFoundPage } from './pages/NotFound';
 
 export const router = createBrowserRouter([
-  // Public routes
+  // Entry point: Direct redirect to /login
+  { path: '/',                element: <Navigate to="/login" replace /> },
+  { path: '/privacy-policy',  element: <PrivacyPolicyPage /> },
+  { path: '/thank-you',       element: <ThankYouPage /> },
+
+  // Auth routes
   { path: '/login',           element: <LoginPageDefault /> },
   { path: '/forgot-password', element: <ForgotPasswordPageDefault /> },
 
@@ -89,7 +98,7 @@ export const router = createBrowserRouter([
     ],
   },
 
-  // Redirects
-  { path: '/',  element: <Navigate to="/login" replace /> },
+  // 404 Catch-all
   { path: '*',  element: <NotFoundPage /> },
 ]);
+
