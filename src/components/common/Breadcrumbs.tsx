@@ -22,13 +22,13 @@ export const Breadcrumbs: React.FC<Props> = ({ items, className = '' }) => {
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://eduflow-lms.com/',
+        item: 'https://lms.prashantkumar7906.workers.dev/',
       },
       ...items.map((item, idx) => ({
         '@type': 'ListItem',
         position: idx + 2,
         name: item.label,
-        ...(item.path ? { item: `https://eduflow-lms.com${item.path}` } : {}),
+        ...(item.path ? { item: `https://lms.prashantkumar7906.workers.dev${item.path}` } : {}),
       })),
     ],
   };

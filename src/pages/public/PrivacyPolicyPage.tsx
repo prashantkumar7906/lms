@@ -20,7 +20,7 @@ export default function PrivacyPolicyPage() {
       <SEOHead
         title="Privacy Policy & Student Data Protection"
         description="Comprehensive privacy disclosures, FERPA & GDPR compliance, AES-256 encryption standards, and student data protection policies at EduFlow LMS."
-        canonical="https://eduflow-lms.com/privacy-policy"
+        canonical="https://lms.prashantkumar7906.workers.dev/privacy-policy"
       />
 
       {/* Header */}
