@@ -4,15 +4,12 @@
 
 **A modern, production-grade Learning Management System (LMS) built with React 19, TypeScript, Tailwind CSS, Vite, and Anime.js.**
 
-[![Live Demo](https://img.shields.io/badge/Live_Deployment-Cloudflare_Workers-F38020?style=flat-square&logo=cloudflare&logoColor=white)](https://lms.prashantkumar7906.workers.dev/login)
 [![React Version](https://img.shields.io/badge/React-19.2-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-8.x-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Anime.js](https://img.shields.io/badge/Motion-Anime.js_v3.2-FF4B4B?style=flat-square)](https://animejs.com/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 [![License](https://img.shields.io/badge/License-MIT-39A841?style=flat-square)](LICENSE)
-
-🌐 **Live URL**: [https://lms.prashantkumar7906.workers.dev/login](https://lms.prashantkumar7906.workers.dev/login)
 
 [Features](#-key-features) • [20-Point Checklist](#-20-point-web--seo-architecture) • [Anime.js Suite](#-animejs-motion-engine) • [Getting Started](#-getting-started) • [Demo Credentials](#-demo-credentials) • [Project Structure](#-project-structure)
 

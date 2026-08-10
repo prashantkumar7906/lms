@@ -54,7 +54,7 @@ export default function ThankYouPage() {
       <SEOHead
         title="Thank You & Next Steps"
         description="Your EduFlow LMS session and full trial access have been successfully confirmed."
-        canonical="https://lms.prashantkumar7906.workers.dev/thank-you"
+        canonical="https://eduflow-lms.com/thank-you"
       />
 
       {/* Confetti Canvas */}

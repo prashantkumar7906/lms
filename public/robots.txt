@@ -1,5 +1,5 @@
 # EduFlow LMS - robots.txt
-# https://lms.prashantkumar7906.workers.dev
+# https://eduflow-lms.com
 
 User-agent: *
 Allow: /
@@ -14,4 +14,4 @@ Disallow: /admin/
 Disallow: /api/
 
 # Sitemap location
-Sitemap: https://lms.prashantkumar7906.workers.dev/sitemap.xml
+Sitemap: https://eduflow-lms.com/sitemap.xml

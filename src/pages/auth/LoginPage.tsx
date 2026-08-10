@@ -87,7 +87,7 @@ export default function LoginPage() {
       <SEOHead
         title="Sign In to Portal"
         description="Access the EduFlow LMS portal for students and administrators."
-        canonical="https://lms.prashantkumar7906.workers.dev/login"
+        canonical="https://eduflow-lms.com/login"
       />
 
       {/* Left Panel - Soothing Editorial & Visual Hub */}

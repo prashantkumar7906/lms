@@ -355,7 +355,7 @@ export default function LandingPage() {
       <SEOHead
         title="Next-Gen Learning Ecosystem"
         description="EduFlow LMS provides cutting-edge interactive courses, automated AI assessment grading, guaranteed 15-min mentor response SLA, and accredited certifications."
-        canonical="https://lms.prashantkumar7906.workers.dev/"
+        canonical="https://eduflow-lms.com/"
       />
 
       {/* Background Kinetic Canvas */}

@@ -1,31 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://lms.prashantkumar7906.workers.dev/</loc>
+    <loc>https://eduflow-lms.com/</loc>
     <lastmod>2026-08-10</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://lms.prashantkumar7906.workers.dev/privacy-policy</loc>
+    <loc>https://eduflow-lms.com/privacy-policy</loc>
     <lastmod>2026-08-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://lms.prashantkumar7906.workers.dev/thank-you</loc>
+    <loc>https://eduflow-lms.com/thank-you</loc>
     <lastmod>2026-08-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://lms.prashantkumar7906.workers.dev/login</loc>
+    <loc>https://eduflow-lms.com/login</loc>
     <lastmod>2026-08-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://lms.prashantkumar7906.workers.dev/forgot-password</loc>
+    <loc>https://eduflow-lms.com/forgot-password</loc>
     <lastmod>2026-08-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
