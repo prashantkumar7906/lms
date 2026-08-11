@@ -427,7 +427,7 @@ export default function LandingPage() {
           <div className="lg:col-span-7 flex flex-col items-start text-left">
             <div
               ref={slaBadgeRef}
-              className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#0c1525] border border-[var(--accent-green)]/40 text-xs font-semibold mb-6 shadow-md"
+              className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[var(--bg-surface)] border border-[var(--accent-green)]/40 text-xs font-semibold mb-6 shadow-md"
             >
               <span className="w-2.5 h-2.5 rounded-full bg-[var(--accent-green)] animate-pulse" />
               <span className="text-[var(--text-primary)]">Guaranteed 15-Minute Mentor Response Time SLA</span>
@@ -494,7 +494,7 @@ export default function LandingPage() {
           <div className="lg:col-span-5 relative flex items-center justify-center">
             <div
               ref={heroBadgeRef}
-              className="absolute -top-6 -left-6 z-20 p-4 rounded-2xl bg-[#0c1525]/95 border border-[var(--border-light)] shadow-2xl backdrop-blur-md hidden sm:flex items-center gap-3"
+              className="absolute -top-6 -left-6 z-20 p-4 rounded-2xl bg-[var(--bg-surface)]/95 border border-[var(--border-light)] shadow-2xl backdrop-blur-md hidden sm:flex items-center gap-3"
             >
               <div className="w-10 h-10 rounded-xl bg-[var(--accent-green)]/15 border border-[var(--accent-green)]/30 flex items-center justify-center">
                 <Clock size={20} className="text-[var(--accent-green)]" />
@@ -507,7 +507,7 @@ export default function LandingPage() {
 
             <div
               ref={heroMockupRef}
-              className="w-full max-w-md bg-gradient-to-b from-[#111d2e] to-[#0c1525] p-6 rounded-3xl border border-[var(--border-light)] shadow-2xl relative"
+              className="w-full max-w-md bg-gradient-to-b from-[var(--bg-elevated)] to-[var(--bg-surface)] p-6 rounded-3xl border border-[var(--border-light)] shadow-2xl relative"
             >
               <div className="flex items-center justify-between pb-4 border-b border-[var(--border)] mb-5">
                 <div className="flex items-center gap-2">
@@ -520,7 +520,7 @@ export default function LandingPage() {
               </div>
 
               <div className="space-y-4">
-                <div className="p-4 rounded-xl bg-[#162238] border border-[var(--border)]">
+                <div className="p-4 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)]">
                   <div className="flex justify-between items-center mb-2">
                     <span className="text-xs font-semibold text-white">Advanced AI Systems Architecture</span>
                     <span className="text-xs text-[var(--accent-green)] font-bold">88% Complete</span>
@@ -531,12 +531,12 @@ export default function LandingPage() {
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="p-3.5 rounded-xl bg-[#0c1525] border border-[var(--border)]">
+                  <div className="p-3.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border)]">
                     <span className="text-[11px] text-[var(--text-secondary)] block">Quiz Score</span>
                     <span className="text-xl font-bold text-white">98 / 100</span>
                     <span className="text-[10px] text-[var(--accent-green)] font-semibold block mt-0.5">Top 3% rank</span>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-[#0c1525] border border-[var(--border)]">
+                  <div className="p-3.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border)]">
                     <span className="text-[11px] text-[var(--text-secondary)] block">Certificates Earned</span>
                     <span className="text-xl font-bold text-[var(--accent-purple)]">4 Badges</span>
                     <span className="text-[10px] text-[var(--text-muted)] block mt-0.5">Accredited SHA-256</span>
@@ -566,7 +566,7 @@ export default function LandingPage() {
       </section>
 
       {/* ── 3. PLATFORM CAPABILITIES (Checklist #3) ── */}
-      <section id="features" className="py-20 bg-[#0c1525]/60 border-y border-[var(--border)] relative z-10">
+      <section id="features" className="py-20 bg-[var(--bg-surface)]/60 border-y border-[var(--border)] relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-16">
@@ -583,7 +583,7 @@ export default function LandingPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             
-            <div className="feature-card-anim p-7 rounded-2xl bg-[#0c1525] border border-[var(--border)] hover:border-[var(--accent-green)] transition-all group">
+            <div className="feature-card-anim p-7 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border)] hover:border-[var(--accent-green)] transition-all group">
               <div className="w-12 h-12 rounded-xl bg-[var(--accent-green)]/15 border border-[var(--accent-green)]/30 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
                 <BookOpen size={24} className="text-[var(--accent-green)]" />
               </div>
@@ -596,7 +596,7 @@ export default function LandingPage() {
               </Link>
             </div>
 
-            <div className="feature-card-anim p-7 rounded-2xl bg-[#0c1525] border border-[var(--border)] hover:border-[var(--accent-blue)] transition-all group">
+            <div className="feature-card-anim p-7 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border)] hover:border-[var(--accent-blue)] transition-all group">
               <div className="w-12 h-12 rounded-xl bg-[var(--accent-blue)]/15 border border-[var(--accent-blue)]/30 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
                 <Zap size={24} className="text-[var(--accent-blue)]" />
               </div>
@@ -609,7 +609,7 @@ export default function LandingPage() {
               </Link>
             </div>
 
-            <div className="feature-card-anim p-7 rounded-2xl bg-[#0c1525] border border-[var(--border)] hover:border-[var(--accent-purple)] transition-all group">
+            <div className="feature-card-anim p-7 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border)] hover:border-[var(--accent-purple)] transition-all group">
               <div className="w-12 h-12 rounded-xl bg-[var(--accent-purple)]/15 border border-[var(--accent-purple)]/30 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
                 <Clock size={24} className="text-[var(--accent-purple)]" />
               </div>
@@ -622,7 +622,7 @@ export default function LandingPage() {
               </a>
             </div>
 
-            <div className="feature-card-anim p-7 rounded-2xl bg-[#0c1525] border border-[var(--border)] hover:border-[var(--accent-orange)] transition-all group">
+            <div className="feature-card-anim p-7 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border)] hover:border-[var(--accent-orange)] transition-all group">
               <div className="w-12 h-12 rounded-xl bg-[var(--accent-orange)]/15 border border-[var(--accent-orange)]/30 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
                 <Award size={24} className="text-[var(--accent-orange)]" />
               </div>
@@ -635,7 +635,7 @@ export default function LandingPage() {
               </Link>
             </div>
 
-            <div className="feature-card-anim p-7 rounded-2xl bg-[#0c1525] border border-[var(--border)] hover:border-[var(--accent-green)] transition-all group">
+            <div className="feature-card-anim p-7 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border)] hover:border-[var(--accent-green)] transition-all group">
               <div className="w-12 h-12 rounded-xl bg-[var(--accent-green)]/15 border border-[var(--accent-green)]/30 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
                 <TrendingUp size={24} className="text-[var(--accent-green)]" />
               </div>
@@ -648,7 +648,7 @@ export default function LandingPage() {
               </Link>
             </div>
 
-            <div className="feature-card-anim p-7 rounded-2xl bg-[#0c1525] border border-[var(--border)] hover:border-[var(--accent-blue)] transition-all group">
+            <div className="feature-card-anim p-7 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border)] hover:border-[var(--accent-blue)] transition-all group">
               <div className="w-12 h-12 rounded-xl bg-[var(--accent-blue)]/15 border border-[var(--accent-blue)]/30 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
                 <ShieldCheck size={24} className="text-[var(--accent-blue)]" />
               </div>
@@ -686,7 +686,7 @@ export default function LandingPage() {
           {CASE_STUDIES.map((cs, idx) => (
             <div
               key={idx}
-              className="p-8 rounded-3xl bg-[#0c1525] border border-[var(--border)] hover:border-[var(--border-light)] transition-all flex flex-col justify-between"
+              className="p-8 rounded-3xl bg-[var(--bg-surface)] border border-[var(--border)] hover:border-[var(--border-light)] transition-all flex flex-col justify-between"
             >
               <div>
                 <div className="flex justify-between items-center mb-6">
@@ -719,7 +719,7 @@ export default function LandingPage() {
 
                 <div className="flex flex-wrap gap-2">
                   {cs.stats.map((st, i) => (
-                    <span key={i} className="text-[10px] px-2 py-0.5 rounded bg-[#162238] text-[var(--text-muted)]">
+                    <span key={i} className="text-[10px] px-2 py-0.5 rounded bg-[var(--bg-elevated)] text-[var(--text-muted)]">
                       {st}
                     </span>
                   ))}
@@ -731,9 +731,9 @@ export default function LandingPage() {
       </section>
 
       {/* ── 5. RESPONSE TIME PROMISE BANNER (Checklist #8) ── */}
-      <section id="mentor-sla" className="py-16 bg-gradient-to-r from-[#0c1525] via-[#111d2e] to-[#0c1525] border-y border-[var(--border)] relative z-10">
+      <section id="mentor-sla" className="py-16 bg-gradient-to-r from-[var(--bg-surface)] via-[var(--bg-elevated)] to-[var(--bg-surface)] border-y border-[var(--border)] relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-[#0c1525] to-[#162238] border border-[var(--accent-green)]/30 shadow-2xl relative overflow-hidden">
+          <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-[var(--bg-surface)] to-[var(--bg-elevated)] border border-[var(--accent-green)]/30 shadow-2xl relative overflow-hidden">
             
             <div className="absolute top-0 right-0 w-96 h-96 bg-[var(--accent-green)]/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -821,7 +821,7 @@ export default function LandingPage() {
                 className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
                   reviewFilter === cat
                     ? 'bg-[var(--accent-green)] text-white shadow-md'
-                    : 'bg-[#0c1525] text-[var(--text-secondary)] hover:text-white border border-[var(--border)]'
+                    : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-white border border-[var(--border)]'
                 }`}
               >
                 {cat === 'All' ? 'All Reviews' : `${cat}s`}
@@ -834,7 +834,7 @@ export default function LandingPage() {
           {filteredReviews.map((rev) => (
             <div
               key={rev.id}
-              className="p-7 rounded-2xl bg-[#0c1525] border border-[var(--border)] hover:border-[var(--border-light)] transition-all flex flex-col justify-between"
+              className="p-7 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border)] hover:border-[var(--border-light)] transition-all flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
@@ -870,7 +870,7 @@ export default function LandingPage() {
       </section>
 
       {/* ── 7. FAQ ACCORDION (Checklist #7: 5+ FAQs) ── */}
-      <section id="faqs" className="py-20 bg-[#0c1525]/50 border-t border-[var(--border)] relative z-10">
+      <section id="faqs" className="py-20 bg-[var(--bg-surface)]/50 border-t border-[var(--border)] relative z-10">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center mb-16">
@@ -893,8 +893,8 @@ export default function LandingPage() {
                   key={idx}
                   className={`rounded-2xl border transition-all overflow-hidden ${
                     isOpen
-                      ? 'bg-[#0c1525] border-[var(--accent-green)]/40 shadow-xl'
-                      : 'bg-[#0c1525]/70 border-[var(--border)] hover:border-[var(--border-light)]'
+                      ? 'bg-[var(--bg-surface)] border-[var(--accent-green)]/40 shadow-xl'
+                      : 'bg-[var(--bg-surface)]/70 border-[var(--border)] hover:border-[var(--border-light)]'
                   }`}
                 >
                   <button
@@ -906,7 +906,7 @@ export default function LandingPage() {
                       <span className="text-xs font-mono text-[var(--accent-green)]">{`0${idx + 1}.`}</span>
                       {faq.q}
                     </span>
-                    <span className="text-xs font-semibold px-2 py-0.5 rounded bg-[#162238] text-[var(--text-secondary)] hidden sm:inline-block">
+                    <span className="text-xs font-semibold px-2 py-0.5 rounded bg-[var(--bg-elevated)] text-[var(--text-secondary)] hidden sm:inline-block">
                       {faq.category}
                     </span>
                     <ChevronDown
@@ -955,8 +955,8 @@ export default function LandingPage() {
                 onClick={() => setActiveCampus(idx)}
                 className={`w-full p-6 rounded-2xl border text-left transition-all flex flex-col gap-2 ${
                   activeCampus === idx
-                    ? 'bg-[#0c1525] border-[var(--accent-green)] shadow-lg'
-                    : 'bg-[#0c1525]/60 border-[var(--border)] hover:border-[var(--border-light)]'
+                    ? 'bg-[var(--bg-surface)] border-[var(--accent-green)] shadow-lg'
+                    : 'bg-[var(--bg-surface)]/60 border-[var(--border)] hover:border-[var(--border-light)]'
                 }`}
               >
                 <div className="flex justify-between items-center">
@@ -974,7 +974,7 @@ export default function LandingPage() {
             ))}
           </div>
 
-          <div className="lg:col-span-7 p-8 rounded-3xl bg-[#0c1525] border border-[var(--border)] flex flex-col justify-between">
+          <div className="lg:col-span-7 p-8 rounded-3xl bg-[var(--bg-surface)] border border-[var(--border)] flex flex-col justify-between">
             <div>
               <div className="flex justify-between items-center mb-6">
                 <div>
@@ -1001,7 +1001,7 @@ export default function LandingPage() {
                       <GraduationCap size={20} />
                     </div>
                   </div>
-                  <span className="text-xs font-bold text-white mt-2 px-3 py-1 rounded-full bg-[#0c1525] border border-[var(--border-light)] shadow-md">
+                  <span className="text-xs font-bold text-white mt-2 px-3 py-1 rounded-full bg-[var(--bg-surface)] border border-[var(--border-light)] shadow-md">
                     {curCampus.city}
                   </span>
                 </div>
@@ -1022,7 +1022,7 @@ export default function LandingPage() {
                     <strong className="text-white block">Campus Facilities:</strong>
                     <div className="flex flex-wrap gap-2 mt-1">
                       {curCampus.features.map((f, i) => (
-                        <span key={i} className="px-2 py-0.5 rounded bg-[#162238] text-[10px] text-[var(--text-primary)]">
+                        <span key={i} className="px-2 py-0.5 rounded bg-[var(--bg-elevated)] text-[10px] text-[var(--text-primary)]">
                           {f}
                         </span>
                       ))}
@@ -1052,7 +1052,7 @@ export default function LandingPage() {
       </section>
 
       {/* ── 9. MEET THE TEAM & FACULTY (Checklist #20: Team Photo) ── */}
-      <section id="team" className="py-24 bg-[#0c1525]/60 border-t border-[var(--border)] relative z-10">
+      <section id="team" className="py-24 bg-[var(--bg-surface)]/60 border-t border-[var(--border)] relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-16">
@@ -1071,7 +1071,7 @@ export default function LandingPage() {
             {TEAM_MEMBERS.map((member, idx) => (
               <div
                 key={idx}
-                className="p-6 rounded-2xl bg-[#0c1525] border border-[var(--border)] hover:border-[var(--accent-green)] transition-all flex flex-col group"
+                className="p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border)] hover:border-[var(--accent-green)] transition-all flex flex-col group"
               >
                 <div className="w-full h-56 rounded-xl overflow-hidden mb-5 bg-[#050912] border border-[var(--border-light)] relative">
                   <img
@@ -1080,7 +1080,7 @@ export default function LandingPage() {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0c1525] via-transparent to-transparent opacity-60" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-surface)] via-transparent to-transparent opacity-60" />
                 </div>
 
                 <h3 className="text-base font-bold text-white mb-1">{member.name}</h3>
@@ -1098,7 +1098,7 @@ export default function LandingPage() {
 
       {/* ── 10. CONVERSION CTA SECTION (Checklist #2) ── */}
       <section className="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="p-10 sm:p-16 rounded-3xl bg-gradient-to-r from-[var(--accent-green)]/20 via-[#0c1525] to-[var(--accent-blue)]/20 border border-[var(--border-light)] text-center relative overflow-hidden shadow-2xl">
+        <div className="p-10 sm:p-16 rounded-3xl bg-gradient-to-r from-[var(--accent-green)]/20 via-[var(--bg-surface)] to-[var(--accent-blue)]/20 border border-[var(--border-light)] text-center relative overflow-hidden shadow-2xl">
           
           <div className="max-w-2xl mx-auto relative z-10">
             <h2 className="text-3xl sm:text-5xl font-extrabold text-white mb-4">
@@ -1217,7 +1217,7 @@ export default function LandingPage() {
       {/* ── 12. DEMO BOOKING MODAL (Checklist #4: Flows to Thank You) ── */}
       {demoModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-[#0c1525] border border-[var(--border-light)] p-8 rounded-3xl max-w-md w-full shadow-2xl relative">
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-light)] p-8 rounded-3xl max-w-md w-full shadow-2xl relative">
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-xl bg-[var(--accent-blue)]/20 flex items-center justify-center text-[var(--accent-blue)]">

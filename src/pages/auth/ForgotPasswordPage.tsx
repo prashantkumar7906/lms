@@ -1,89 +1,85 @@
 import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
-import { GraduationCap, ArrowLeft, CheckCircle } from 'lucide-react';
-import { SEOHead } from '../../components/common/SEOHead';
+import { useNavigate } from 'react-router-dom';
+import { GraduationCap, ArrowLeft, Mail, CheckCircle2 } from 'lucide-react';
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('');
-  const [submitted, setSubmitted] = useState(false);
+  const [sent, setSent] = useState(false);
   const navigate = useNavigate();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (email) {
-      setSubmitted(true);
-    }
+    setSent(true);
   };
 
   return (
-    <div className="min-h-screen flex w-full">
-      <SEOHead
-        title="Reset Password & Account Recovery"
-        description="Reset your EduFlow LMS password securely via email authentication."
-      />
-      {/* Left Panel - Branding (Same as Login) */}
-      <div className="hidden lg:flex w-[45%] flex-col justify-between p-12 relative overflow-hidden" style={{ backgroundColor: 'var(--bg-surface)' }}>
-        <div className="relative z-10">
-          <div className="flex items-center gap-3 mb-8">
-            <div className="w-12 h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: 'var(--accent-blue)' }}>
-              <GraduationCap size={24} color="white" />
-            </div>
-            <span className="text-2xl font-bold tracking-tight text-white">EduFlow LMS</span>
+    <div className="min-h-screen bg-[var(--bg-base)] flex items-center justify-center p-6 animate-fade-in">
+      <div className="card p-8 w-full max-w-md flex flex-col gap-6">
+        <div className="flex items-center gap-3">
+          <div
+            style={{
+              width: 36,
+              height: 36,
+              borderRadius: 8,
+              background: 'var(--accent-green)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <GraduationCap size={20} color="#fff" />
           </div>
-          <h1 className="text-4xl font-bold text-white mb-4 leading-tight">Your complete learning ecosystem</h1>
-          <p className="text-lg text-secondary max-w-md">Access premium courses, track your progress, and engage with interactive assessments.</p>
+          <span className="text-title" style={{ fontSize: '1.125rem' }}>EduFlow Reset</span>
         </div>
-        
-        {/* Background Gradients */}
-        <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full opacity-20 blur-[100px]" style={{ backgroundColor: 'var(--accent-blue)' }}></div>
-        <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full opacity-20 blur-[100px]" style={{ backgroundColor: 'var(--accent-purple)' }}></div>
-      </div>
 
-      {/* Right Panel - Form */}
-      <div className="w-full lg:w-[55%] flex flex-col justify-center items-center p-8 sm:p-12" style={{ backgroundColor: 'var(--bg-base)' }}>
-        <div className="w-full max-w-md animate-fade-in">
-          <Link to="/login" className="inline-flex items-center gap-2 text-sm text-secondary hover:text-primary mb-8 transition-colors">
-            <ArrowLeft size={16} /> Back to login
-          </Link>
+        {!sent ? (
+          <>
+            <div>
+              <h1 className="text-heading" style={{ fontSize: '1.25rem', marginBottom: 4 }}>
+                Reset Your Password
+              </h1>
+              <p className="text-caption">
+                Enter your registered institutional email and we will dispatch a secure recovery token.
+              </p>
+            </div>
 
-          {!submitted ? (
-            <>
-              <h2 className="text-4xl font-bold mb-2">Reset Password</h2>
-              <p className="text-secondary mb-8">Enter your email and we'll send you a link to reset your password.</p>
-
-              <form onSubmit={handleSubmit} className="space-y-5">
-                <div>
-                  <label className="block text-sm font-medium mb-1.5 text-secondary">Email Address</label>
+            <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+              <div className="flex flex-col gap-1.5">
+                <label className="text-label" style={{ color: 'var(--text-secondary)' }}>Email Address</label>
+                <div className="relative">
+                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--text-muted)]" />
                   <input
                     type="email"
-                    required
-                    className="input-field w-full"
-                    placeholder="Enter your email"
                     value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    onChange={e => setEmail(e.target.value)}
+                    placeholder="student@eduflow.com"
+                    className="input-field pl-9"
+                    required
                   />
                 </div>
+              </div>
 
-                <button type="submit" className="btn btn-primary w-full py-2.5 mt-2">
-                  Send Reset Link
-                </button>
-              </form>
-            </>
-          ) : (
-            <div className="text-center space-y-6 animate-fade-in">
-              <div className="mx-auto w-16 h-16 rounded-full flex items-center justify-center bg-[var(--bg-elevated)]">
-                <CheckCircle size={32} style={{ color: 'var(--accent-green)' }} />
-              </div>
-              <div>
-                <h2 className="text-3xl font-bold mb-2">Check your email</h2>
-                <p className="text-secondary">We've sent a password reset link to <br/><span className="text-primary font-medium">{email}</span></p>
-              </div>
-              <button onClick={() => navigate('/login')} className="btn btn-primary w-full py-2.5">
-                Return to Login
+              <button type="submit" className="btn btn-primary w-full">
+                Send Recovery Instructions
               </button>
-            </div>
-          )}
-        </div>
+            </form>
+          </>
+        ) : (
+          <div className="p-6 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)] text-center flex flex-col items-center gap-3">
+            <CheckCircle2 size={36} color="var(--accent-green)" />
+            <h2 className="text-heading">Recovery Email Sent</h2>
+            <p className="text-caption">
+              Check your inbox for <strong>{email}</strong>. Follow the instructions to reset your account password.
+            </p>
+          </div>
+        )}
+
+        <button
+          onClick={() => navigate('/login')}
+          className="btn btn-ghost btn-sm flex items-center justify-center gap-2"
+        >
+          <ArrowLeft size={14} /> Back to Sign In
+        </button>
       </div>
     </div>
   );

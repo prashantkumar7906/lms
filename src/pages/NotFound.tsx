@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Compass, Home, Search, ArrowLeft, GraduationCap, Sparkles, BookOpen, HelpCircle, ShieldAlert } from 'lucide-react';
-import anime from '../lib/anime';
+import { Home, Search, ArrowLeft, GraduationCap, Sparkles, BookOpen, HelpCircle, ShieldAlert } from 'lucide-react';
 import { animate404Scene } from '../utils/animations';
 import { SEOHead } from '../components/common/SEOHead';
 import { trackPageView, trackCTAClick } from '../utils/analytics';
@@ -28,8 +27,7 @@ export function NotFoundPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)] flex flex-col justify-between relative overflow-hidden">
-      {/* Dynamic SEO Meta */}
+    <div className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)] flex flex-col justify-between relative overflow-hidden animate-fade-in">
       <SEOHead
         title="404 — Page Not Found"
         description="The requested page could not be located in the EduFlow LMS catalog."
@@ -71,7 +69,6 @@ export function NotFoundPage() {
         {/* Animated Cosmic 404 Illustration with Orbiting Rings */}
         <div className="relative w-48 h-48 mx-auto mb-6 flex items-center justify-center">
           
-          {/* SVG Orbit Ring (Anime.js rotating) */}
           <svg
             ref={ringRef}
             className="absolute inset-0 w-full h-full text-[var(--accent-green)]"
@@ -91,10 +88,9 @@ export function NotFoundPage() {
             />
           </svg>
 
-          {/* Floating Orb / Satellite (Anime.js floating) */}
           <div
             ref={orbRef}
-            className="relative w-28 h-28 rounded-3xl bg-gradient-to-tr from-[#0c1525] via-[#162238] to-[#111d2e] border-2 border-[var(--accent-green)]/40 shadow-2xl flex flex-col items-center justify-center shadow-green-900/40"
+            className="relative w-28 h-28 rounded-3xl bg-gradient-to-tr from-[var(--bg-surface)] via-[var(--bg-elevated)] to-[var(--bg-surface)] border-2 border-[var(--accent-green)]/40 shadow-2xl flex flex-col items-center justify-center"
           >
             <ShieldAlert size={36} className="text-[var(--accent-green)] mb-1" />
             <span className="text-xl font-extrabold text-white font-mono leading-none">404</span>
@@ -134,7 +130,7 @@ export function NotFoundPage() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 w-full max-w-lg mb-8">
           <Link
             to="/login"
-            className="p-3 rounded-xl bg-[#0c1525] border border-[var(--border)] hover:border-[var(--accent-green)] text-xs text-left transition-colors group"
+            className="p-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--border)] hover:border-[var(--accent-green)] text-xs text-left transition-colors group"
           >
             <Home size={16} className="text-[var(--accent-green)] mb-1.5 group-hover:scale-110 transition-transform" />
             <div className="font-bold text-white">Login Portal</div>
@@ -143,7 +139,7 @@ export function NotFoundPage() {
 
           <Link
             to="/student/courses"
-            className="p-3 rounded-xl bg-[#0c1525] border border-[var(--border)] hover:border-[var(--accent-blue)] text-xs text-left transition-colors group"
+            className="p-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--border)] hover:border-[var(--accent-blue)] text-xs text-left transition-colors group"
           >
             <BookOpen size={16} className="text-[var(--accent-blue)] mb-1.5 group-hover:scale-110 transition-transform" />
             <div className="font-bold text-white">My Courses</div>
@@ -152,7 +148,7 @@ export function NotFoundPage() {
 
           <Link
             to="/student/dashboard"
-            className="p-3 rounded-xl bg-[#0c1525] border border-[var(--border)] hover:border-[var(--accent-purple)] text-xs text-left transition-colors group"
+            className="p-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--border)] hover:border-[var(--accent-purple)] text-xs text-left transition-colors group"
           >
             <Sparkles size={16} className="text-[var(--accent-purple)] mb-1.5 group-hover:scale-110 transition-transform" />
             <div className="font-bold text-white">Dashboard</div>
@@ -161,7 +157,7 @@ export function NotFoundPage() {
 
           <Link
             to="/privacy-policy"
-            className="p-3 rounded-xl bg-[#0c1525] border border-[var(--border)] hover:border-[var(--accent-orange)] text-xs text-left transition-colors group"
+            className="p-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--border)] hover:border-[var(--accent-orange)] text-xs text-left transition-colors group"
           >
             <HelpCircle size={16} className="text-[var(--accent-orange)] mb-1.5 group-hover:scale-110 transition-transform" />
             <div className="font-bold text-white">Help & Terms</div>
@@ -193,3 +189,5 @@ export function NotFoundPage() {
     </div>
   );
 }
+
+export default NotFoundPage;

@@ -1,183 +1,167 @@
-import { useState } from 'react';
-import { Plus, X, FileText, Clock, CheckCircle } from 'lucide-react';
+import React, { useState } from 'react';
+import { Plus, Search, HelpCircle, Clock, Award, X, Check, FileText } from 'lucide-react';
 import { ASSESSMENTS } from '../../data/mockAssessments';
-import { ADMIN_STUDENTS } from '../../data/mockData';
 
-export function AdminAssessments() {
-  const [activeTab, setActiveTab] = useState<'list' | 'results'>('list');
-  const [isModalOpen, setIsModalOpen] = useState(false);
+export default function AdminAssessments() {
+  const [searchTerm, setSearchTerm] = useState('');
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [newAssessment, setNewAssessment] = useState({
+    title: '',
+    courseCode: 'CS-101',
+    duration: 30,
+    passingScore: 70,
+  });
 
-  const tabs: { id: 'list' | 'results'; label: string }[] = [
-    { id: 'list', label: 'Assessment List' },
-    { id: 'results', label: 'Results' },
-  ];
+  const filtered = ASSESSMENTS.filter(a => 
+    a.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    a.courseCode.toLowerCase().includes(searchTerm.toLowerCase())
+  );
 
-  const mockResults = [
-    { student: 'Prashant Kumar', id: 'STU001', assessment: 'Python Fundamentals', score: 84, passed: true, date: '2026-07-28' },
-    { student: 'Aman Sharma', id: 'STU002', assessment: 'Python Fundamentals', score: 71, passed: true, date: '2026-07-28' },
-    { student: 'Rahul Verma', id: 'STU003', assessment: 'Python Fundamentals', score: 55, passed: false, date: '2026-07-29' },
-    { student: 'Ananya Singh', id: 'STU004', assessment: 'Trees & Graphs', score: 88, passed: true, date: '2026-08-02' },
-    { student: 'Neha Patel', id: 'STU005', assessment: 'OOP Principles', score: 76, passed: true, date: '2026-08-05' },
-  ];
+  const handleCreate = (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsCreateModalOpen(false);
+  };
 
   return (
-    <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-      {/* Header */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
+    <div className="animate-fade-in flex flex-col gap-6 w-full max-w-7xl mx-auto pb-10">
+      {/* ── Page Header ────────────────────────────────────────────── */}
+      <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-title" style={{ color: 'var(--text-primary)' }}>Assessments</h1>
-          <p className="text-body" style={{ color: 'var(--text-secondary)', marginTop: 4 }}>Manage assessments and review student results</p>
+          <div className="flex items-center gap-3">
+            <h1 className="text-display" style={{ color: 'var(--text-primary)' }}>Assessment & Exam Builder</h1>
+            <span className="badge badge-green">{ASSESSMENTS.length} Assessments</span>
+          </div>
+          <p className="text-subhead" style={{ marginTop: 2 }}>Configure timed knowledge evaluations, passing criteria, and question pools.</p>
         </div>
-        <button onClick={() => setIsModalOpen(true)} className="btn btn-primary">
-          <Plus size={16} /> Create Assessment
+        <button 
+          onClick={() => setIsCreateModalOpen(true)}
+          className="btn btn-primary btn-sm flex items-center gap-2"
+        >
+          <Plus size={16} /> New Assessment
         </button>
-      </div>
+      </header>
 
-      {/* Tabs */}
-      <div style={{ display: 'flex', gap: 4, borderBottom: '1px solid var(--border)', paddingBottom: 0 }}>
-        {tabs.map(tab => (
-          <button
-            key={tab.id}
-            onClick={() => setActiveTab(tab.id)}
-            className="btn btn-ghost"
-            style={{
-              borderRadius: 0,
-              borderBottom: activeTab === tab.id ? '2px solid var(--accent-green)' : '2px solid transparent',
-              color: activeTab === tab.id ? 'var(--text-primary)' : 'var(--text-secondary)',
-              paddingBottom: 12,
-              fontWeight: activeTab === tab.id ? 600 : 400,
-            }}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
-
-      {/* Assessment List */}
-      {activeTab === 'list' && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 16 }}>
-          {ASSESSMENTS.map(a => (
-            <div key={a.id} className="card" style={{ padding: 20 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 10 }}>
-                <div>
-                  <div className="text-body" style={{ color: 'var(--text-muted)', fontWeight: 500 }}>{a.courseCode}</div>
-                  <div className="text-subhead" style={{ color: 'var(--text-primary)', fontWeight: 600, marginTop: 2 }}>{a.title}</div>
-                </div>
-                <span className={a.status === 'completed' ? 'badge badge-green' : 'badge badge-blue'}>
-                  {a.status}
-                </span>
-              </div>
-
-              <div style={{ display: 'flex', gap: 16, marginBottom: 16 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 5, color: 'var(--text-secondary)' }}>
-                  <FileText size={13} /> <span className="text-caption">{a.totalQuestions} questions</span>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 5, color: 'var(--text-secondary)' }}>
-                  <Clock size={13} /> <span className="text-caption">{a.duration} min</span>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 5, color: 'var(--text-secondary)' }}>
-                  <CheckCircle size={13} /> <span className="text-caption">Pass: {a.passingScore}%</span>
-                </div>
-              </div>
-
-              {a.score && (
-                <div style={{ marginBottom: 12, padding: '8px 12px', background: 'rgba(57,168,65,0.08)', borderRadius: 8 }}>
-                  <span className="text-caption" style={{ color: 'var(--text-muted)' }}>Avg Score: </span>
-                  <span className="text-body" style={{ color: 'var(--accent-green)', fontWeight: 700 }}>{a.score}%</span>
-                </div>
-              )}
-
-              <div style={{ display: 'flex', gap: 8, paddingTop: 12, borderTop: '1px solid var(--border)' }}>
-                <button className="btn btn-secondary btn-sm" style={{ flex: 1 }}>Edit</button>
-                <button className="btn btn-ghost btn-sm" style={{ flex: 1 }} onClick={() => setActiveTab('results')}>Results</button>
-              </div>
-            </div>
-          ))}
+      {/* ── Search Bar ─────────────────────────────────────────────── */}
+      <section className="card p-4">
+        <div className="relative w-full sm:w-80">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--text-muted)]" />
+          <input 
+            type="text" 
+            placeholder="Search assessments..." 
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="input-field w-full pl-9 text-xs"
+          />
         </div>
-      )}
+      </section>
 
-      {/* Results table */}
-      {activeTab === 'results' && (
-        <div className="card" style={{ overflow: 'hidden' }}>
+      {/* ── Assessments Table ──────────────────────────────────────── */}
+      <section className="card p-0 overflow-hidden">
+        <div className="overflow-x-auto">
           <table className="data-table">
             <thead>
               <tr>
-                <th>Student</th>
                 <th>Assessment</th>
-                <th>Score</th>
+                <th>Course</th>
+                <th>Duration</th>
+                <th>Questions</th>
+                <th>Passing Score</th>
                 <th>Status</th>
-                <th>Date</th>
+                <th style={{ textAlign: 'right' }}>Actions</th>
               </tr>
             </thead>
             <tbody>
-              {mockResults.map((r, i) => (
-                <tr key={i}>
+              {filtered.map(assessment => (
+                <tr key={assessment.id}>
                   <td>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                      <div style={{ width: 30, height: 30, borderRadius: '50%', background: 'rgba(57,168,65,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.75rem', fontWeight: 700, color: 'var(--accent-green)' }}>
-                        {r.student.split(' ').map(w => w[0]).join('')}
+                    <div className="flex items-center gap-3">
+                      <div className="kpi-icon-container" style={{ width: 34, height: 34 }}>
+                        <FileText size={16} color="var(--accent-purple)" />
                       </div>
                       <div>
-                        <div className="text-body" style={{ fontWeight: 500, color: 'var(--text-primary)' }}>{r.student}</div>
-                        <div className="text-caption" style={{ color: 'var(--text-muted)' }}>{r.id}</div>
+                        <div className="text-body font-semibold text-[var(--text-primary)]">{assessment.title}</div>
+                        <div className="text-caption font-mono" style={{ color: 'var(--text-muted)' }}>{assessment.id}</div>
                       </div>
                     </div>
                   </td>
-                  <td className="text-body" style={{ color: 'var(--text-secondary)' }}>{r.assessment}</td>
-                  <td className="text-body" style={{ color: r.passed ? 'var(--accent-green)' : '#f87171', fontWeight: 600 }}>{r.score}%</td>
-                  <td><span className={r.passed ? 'badge badge-green' : 'badge badge-red'}>{r.passed ? 'Passed' : 'Failed'}</span></td>
-                  <td className="text-body" style={{ color: 'var(--text-muted)' }}>{r.date}</td>
+                  <td className="text-caption font-mono" style={{ color: 'var(--text-secondary)' }}>{assessment.courseCode}</td>
+                  <td className="text-caption">{assessment.duration} min</td>
+                  <td className="text-caption">{assessment.totalQuestions} items</td>
+                  <td>
+                    <span className="badge badge-grey">{assessment.passingScore}% Pass</span>
+                  </td>
+                  <td>
+                    <span className="badge badge-green">Active</span>
+                  </td>
+                  <td style={{ textAlign: 'right' }}>
+                    <button 
+                      className="btn btn-secondary btn-sm"
+                      style={{ fontSize: '0.75rem', padding: '4px 10px' }}
+                    >
+                      Configure
+                    </button>
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-      )}
+      </section>
 
-      {/* Create modal */}
-      {isModalOpen && (
-        <div className="modal-overlay" onClick={() => setIsModalOpen(false)}>
-          <div className="modal-box" onClick={e => e.stopPropagation()} style={{ padding: 28 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
-              <h2 className="text-heading" style={{ color: 'var(--text-primary)' }}>Create Assessment</h2>
-              <button className="btn btn-ghost btn-sm" onClick={() => setIsModalOpen(false)} style={{ padding: 6 }}><X size={16} /></button>
+      {/* ── Create Assessment Modal ─────────────────────────────────── */}
+      {isCreateModalOpen && (
+        <div className="modal-overlay" onClick={() => setIsCreateModalOpen(false)}>
+          <div className="modal-box p-6" onClick={e => e.stopPropagation()}>
+            <div className="flex justify-between items-start border-b border-[var(--border)] pb-4 mb-5">
+              <h2 className="text-title" style={{ fontSize: '1.25rem' }}>Create New Assessment</h2>
+              <button onClick={() => setIsCreateModalOpen(false)} className="btn btn-ghost btn-sm" style={{ padding: 4 }}>
+                <X size={18} />
+              </button>
             </div>
-            <form onSubmit={e => { e.preventDefault(); setIsModalOpen(false); }} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-              <div>
-                <label className="text-label" style={{ color: 'var(--text-secondary)', display: 'block', marginBottom: 6 }}>Assessment Title</label>
-                <input className="input-field" placeholder="e.g. Python Fundamentals Quiz" required />
+
+            <form onSubmit={handleCreate} className="flex flex-col gap-4">
+              <div className="flex flex-col gap-1.5">
+                <label className="text-label" style={{ color: 'var(--text-secondary)' }}>Assessment Title</label>
+                <input 
+                  type="text" 
+                  placeholder="e.g. Midterm Comprehensive Examination" 
+                  value={newAssessment.title}
+                  onChange={e => setNewAssessment({ ...newAssessment, title: e.target.value })}
+                  className="input-field"
+                  required
+                />
               </div>
-              <div>
-                <label className="text-label" style={{ color: 'var(--text-secondary)', display: 'block', marginBottom: 6 }}>Course</label>
-                <select className="input-field">
-                  <option value="">Select course...</option>
-                  <option>Python Programming</option>
-                  <option>Data Structures & Algorithms</option>
-                  <option>OOP</option>
-                  <option>DBMS</option>
-                </select>
-              </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-                <div>
-                  <label className="text-label" style={{ color: 'var(--text-secondary)', display: 'block', marginBottom: 6 }}>Questions</label>
-                  <input className="input-field" type="number" defaultValue={20} min={1} required />
+
+              <div className="grid grid-cols-2 gap-4">
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-label" style={{ color: 'var(--text-secondary)' }}>Time Limit (Minutes)</label>
+                  <input 
+                    type="number" 
+                    value={newAssessment.duration}
+                    onChange={e => setNewAssessment({ ...newAssessment, duration: Number(e.target.value) })}
+                    className="input-field"
+                    required
+                  />
                 </div>
-                <div>
-                  <label className="text-label" style={{ color: 'var(--text-secondary)', display: 'block', marginBottom: 6 }}>Duration (min)</label>
-                  <input className="input-field" type="number" defaultValue={30} min={5} required />
-                </div>
-                <div>
-                  <label className="text-label" style={{ color: 'var(--text-secondary)', display: 'block', marginBottom: 6 }}>Passing Score (%)</label>
-                  <input className="input-field" type="number" defaultValue={60} min={1} max={100} required />
-                </div>
-                <div>
-                  <label className="text-label" style={{ color: 'var(--text-secondary)', display: 'block', marginBottom: 6 }}>Max Attempts</label>
-                  <input className="input-field" type="number" defaultValue={2} min={1} required />
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-label" style={{ color: 'var(--text-secondary)' }}>Passing Score %</label>
+                  <input 
+                    type="number" 
+                    value={newAssessment.passingScore}
+                    onChange={e => setNewAssessment({ ...newAssessment, passingScore: Number(e.target.value) })}
+                    className="input-field"
+                    required
+                  />
                 </div>
               </div>
-              <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', paddingTop: 8 }}>
-                <button type="button" className="btn btn-secondary" onClick={() => setIsModalOpen(false)}>Cancel</button>
-                <button type="submit" className="btn btn-primary">Create Assessment</button>
+
+              <div className="flex justify-end gap-3 pt-4 border-t border-[var(--border)] mt-2">
+                <button type="button" onClick={() => setIsCreateModalOpen(false)} className="btn btn-ghost">
+                  Cancel
+                </button>
+                <button type="submit" className="btn btn-primary">
+                  Create Assessment
+                </button>
               </div>
             </form>
           </div>
@@ -186,3 +170,5 @@ export function AdminAssessments() {
     </div>
   );
 }
+
+export { AdminAssessments };

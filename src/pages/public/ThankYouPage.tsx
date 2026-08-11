@@ -49,8 +49,7 @@ export default function ThankYouPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)] relative flex flex-col justify-between overflow-x-hidden">
-      {/* Dynamic SEO Meta */}
+    <div className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)] relative flex flex-col justify-between overflow-x-hidden animate-fade-in">
       <SEOHead
         title="Thank You & Next Steps"
         description="Your EduFlow LMS session and full trial access have been successfully confirmed."
@@ -65,7 +64,7 @@ export default function ThankYouPage() {
       />
 
       {/* Top Simple Header */}
-      <header className="w-full border-b border-[var(--border)] bg-[#050912]/80 backdrop-blur-md px-6 py-4 flex items-center justify-between">
+      <header className="w-full border-b border-[var(--border)] bg-[var(--bg-surface)]/80 backdrop-blur-md px-6 py-4 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2 font-bold text-white text-base">
           <div className="w-8 h-8 rounded-lg bg-[var(--accent-green)] flex items-center justify-center text-white">
             <Sparkles size={16} />
@@ -80,7 +79,6 @@ export default function ThankYouPage() {
       {/* Main Content Area */}
       <main className="max-w-3xl mx-auto px-4 py-12 flex-1 flex flex-col items-center justify-center relative z-10">
         
-        {/* Breadcrumbs (Checklist #5) */}
         <div className="w-full mb-6">
           <Breadcrumbs items={[{ label: 'Confirmation & Next Steps', path: '/thank-you' }]} />
         </div>
@@ -88,12 +86,12 @@ export default function ThankYouPage() {
         {/* Celebratory Card */}
         <div
           ref={cardRef}
-          className="w-full p-8 sm:p-12 rounded-3xl bg-[#0c1525] border border-[var(--border-light)] shadow-2xl text-center relative"
+          className="w-full p-8 sm:p-12 rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-light)] shadow-2xl text-center relative"
         >
           {/* Animated Bouncing Checkmark */}
           <div
             ref={checkmarkRef}
-            className="w-20 h-20 rounded-full bg-[var(--accent-green)]/15 border-2 border-[var(--accent-green)] flex items-center justify-center mx-auto mb-6 shadow-xl shadow-green-900/30"
+            className="w-20 h-20 rounded-full bg-[var(--accent-green)]/15 border-2 border-[var(--accent-green)] flex items-center justify-center mx-auto mb-6 shadow-xl"
           >
             <CheckCircle2 size={42} className="text-[var(--accent-green)]" />
           </div>
@@ -111,7 +109,7 @@ export default function ThankYouPage() {
           </p>
 
           {/* Details Pill Box */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left p-5 rounded-2xl bg-[#050912] border border-[var(--border)] mb-8">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left p-5 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border)] mb-8">
             <div>
               <div className="text-[11px] text-[var(--text-muted)] flex items-center gap-1 mb-1">
                 <Clock size={12} className="text-[var(--accent-green)]" />

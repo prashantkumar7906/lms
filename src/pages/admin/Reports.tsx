@@ -1,102 +1,60 @@
 import React, { useState } from 'react';
-import { Download, Calendar, Filter } from 'lucide-react';
+import { Download, FileSpreadsheet, Calendar, CheckCircle2, BarChart3 } from 'lucide-react';
 
-export default function Reports() {
-  const [activeTab, setActiveTab] = useState('student');
-  const [dateFrom, setDateFrom] = useState('');
-  const [dateTo, setDateTo] = useState('');
+export default function AdminReports() {
+  const [downloading, setDownloading] = useState<string | null>(null);
 
-  const handleExport = () => {
-    alert('Report exported successfully!');
-  };
-
-  const tabs = [
-    { id: 'student', label: 'Student Performance' },
-    { id: 'course', label: 'Course Performance' },
-    { id: 'assessment', label: 'Assessment Results' },
-    { id: 'assignment', label: 'Assignment Submissions' },
-    { id: 'completion', label: 'Completion Rates' }
+  const reports = [
+    { id: 'rep-01', title: 'Cohort Performance Summary', desc: 'Detailed grade distributions, pass rates, and milestone benchmarks.', type: 'CSV', size: '2.4 MB' },
+    { id: 'rep-02', title: 'Student Retention & Telemetry', desc: 'Weekly active sessions, login timestamps, and dropout indicators.', type: 'XLSX', size: '4.8 MB' },
+    { id: 'rep-03', title: 'Assessment Item Analysis', desc: 'Question-level difficulty indices, swiftness averages, and discrimination scores.', type: 'PDF', size: '1.2 MB' },
+    { id: 'rep-04', title: 'Accreditation Compliance Export', desc: 'Auditable course hours, instructor interactions, and certificate verifications.', type: 'PDF', size: '3.1 MB' },
   ];
 
+  const handleDownload = (id: string) => {
+    setDownloading(id);
+    setTimeout(() => setDownloading(null), 1500);
+  };
+
   return (
-    <div className="animate-fade-in space-y-6">
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-        <h1 className="text-heading text-2xl font-bold text-[var(--text-primary)]">Reports</h1>
-        
-        <div className="flex flex-col sm:flex-row items-center gap-3">
-          <div className="flex items-center gap-2 bg-[var(--bg-elevated)] p-2 rounded-lg border border-[var(--border)]">
-            <Calendar size={16} className="text-[var(--text-secondary)]" />
-            <input 
-              type="date" 
-              value={dateFrom} 
-              onChange={e => setDateFrom(e.target.value)}
-              className="bg-transparent text-sm text-[var(--text-primary)] outline-none border-none"
-            />
-            <span className="text-[var(--text-secondary)]">-</span>
-            <input 
-              type="date" 
-              value={dateTo} 
-              onChange={e => setDateTo(e.target.value)}
-              className="bg-transparent text-sm text-[var(--text-primary)] outline-none border-none"
-            />
+    <div className="animate-fade-in flex flex-col gap-6 w-full max-w-5xl mx-auto pb-10">
+      {/* ── Page Header ────────────────────────────────────────────── */}
+      <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-display" style={{ color: 'var(--text-primary)' }}>Academic Reports & Data Export</h1>
+          <p className="text-subhead" style={{ marginTop: 2 }}>Generate downloadable institutional audit trails and analytics datasets.</p>
+        </div>
+      </header>
+
+      {/* ── Reports Grid ───────────────────────────────────────────── */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {reports.map((report) => (
+          <div key={report.id} className="card p-6 flex flex-col justify-between">
+            <div>
+              <div className="flex justify-between items-start mb-3">
+                <span className="badge badge-grey font-mono">{report.type}</span>
+                <span className="text-caption font-mono text-[var(--text-muted)]">{report.size}</span>
+              </div>
+              <h3 className="text-heading text-[var(--text-primary)] mb-1.5">{report.title}</h3>
+              <p className="text-caption leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                {report.desc}
+              </p>
+            </div>
+
+            <div className="pt-4 mt-4 border-t border-[var(--border)]">
+              <button
+                onClick={() => handleDownload(report.id)}
+                className="btn btn-secondary btn-sm w-full flex items-center justify-center gap-2"
+              >
+                {downloading === report.id ? (
+                  <><CheckCircle2 size={15} color="var(--accent-green)" /> Generated</>
+                ) : (
+                  <><Download size={15} /> Export Dataset</>
+                )}
+              </button>
+            </div>
           </div>
-          <button onClick={handleExport} className="btn btn-primary whitespace-nowrap">
-            <Download className="w-4 h-4 mr-2" />
-            Export Report
-          </button>
-        </div>
-      </div>
-
-      <div style={{ display: 'flex', gap: 0, borderBottom: '1px solid var(--border)', overflowX: 'auto' }}>
-        {tabs.map(tab => (
-          <button
-            key={tab.id}
-            onClick={() => setActiveTab(tab.id)}
-            className="btn btn-ghost"
-            style={{
-              borderRadius: 0,
-              padding: '10px 14px',
-              whiteSpace: 'nowrap',
-              borderBottom: activeTab === tab.id ? '2px solid var(--accent-green)' : '2px solid transparent',
-              color: activeTab === tab.id ? 'var(--text-primary)' : 'var(--text-secondary)',
-              fontWeight: activeTab === tab.id ? 600 : 400,
-            }}
-          >
-            {tab.label}
-          </button>
         ))}
-      </div>
-
-      <div className="card overflow-x-auto">
-        <div className="p-4 border-b border-[var(--border-light)] flex justify-between items-center bg-[var(--bg-hover)]">
-          <h3 className="font-bold text-[var(--text-primary)]">
-            {tabs.find(t => t.id === activeTab)?.label} Data
-          </h3>
-          <button className="btn btn-ghost btn-sm text-[var(--text-secondary)]">
-            <Filter className="w-4 h-4 mr-2" /> Filter
-          </button>
-        </div>
-        
-        <table className="data-table w-full text-left border-collapse">
-          <thead>
-            <tr>
-              <th className="p-4 border-b border-[var(--border)] text-label text-[var(--text-secondary)]">Name/Title</th>
-              <th className="p-4 border-b border-[var(--border)] text-label text-[var(--text-secondary)]">Metric 1</th>
-              <th className="p-4 border-b border-[var(--border)] text-label text-[var(--text-secondary)]">Metric 2</th>
-              <th className="p-4 border-b border-[var(--border)] text-label text-[var(--text-secondary)]">Trend</th>
-            </tr>
-          </thead>
-          <tbody>
-            {[1,2,3,4,5].map(item => (
-              <tr key={item} className="border-b border-[var(--border-light)] hover:bg-[var(--bg-hover)]">
-                <td className="p-4 font-medium text-[var(--text-primary)]">Sample Data {item}</td>
-                <td className="p-4 text-[var(--text-secondary)]">8{item}%</td>
-                <td className="p-4 text-[var(--text-secondary)]">12{item}</td>
-                <td className="p-4"><span className="badge badge-green">+2.%</span></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
       </div>
     </div>
   );

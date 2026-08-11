@@ -15,7 +15,7 @@ export default function PrivacyPolicyPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)]">
+    <div className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)] animate-fade-in">
       {/* Dynamic SEO Meta */}
       <SEOHead
         title="Privacy Policy & Student Data Protection"
@@ -24,7 +24,7 @@ export default function PrivacyPolicyPage() {
       />
 
       {/* Header */}
-      <header className="sticky top-0 z-30 w-full backdrop-blur-md bg-[#050912]/85 border-b border-[var(--border)] px-6 py-4">
+      <header className="sticky top-0 z-30 w-full backdrop-blur-md bg-[var(--bg-surface)]/90 border-b border-[var(--border)] px-6 py-4">
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <Link to="/login" className="flex items-center gap-2 text-sm font-bold text-white hover:text-[var(--accent-green)] transition-colors">
             <ArrowLeft size={16} />
@@ -47,8 +47,6 @@ export default function PrivacyPolicyPage() {
 
       {/* Main Content Layout */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        
-        {/* Breadcrumbs (Checklist #5) */}
         <Breadcrumbs items={[{ label: 'Privacy Policy (PP)', path: '/privacy-policy' }]} />
 
         {/* Hero Title Header */}
@@ -69,7 +67,7 @@ export default function PrivacyPolicyPage() {
           
           {/* Table of Contents Sticky Sidebar */}
           <aside className="lg:col-span-4">
-            <div className="sticky top-24 p-6 rounded-2xl bg-[#0c1525] border border-[var(--border)] space-y-3 text-xs">
+            <div className="sticky top-24 p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border)] space-y-3 text-xs">
               <h3 className="font-bold text-white text-xs uppercase tracking-wider mb-2">Sections</h3>
               <a href="#ferpa" className="block text-[var(--text-secondary)] hover:text-[var(--accent-green)] transition-colors">1. FERPA & Academic Data Rights</a>
               <a href="#gdpr" className="block text-[var(--text-secondary)] hover:text-[var(--accent-green)] transition-colors">2. GDPR & International Privacy</a>
@@ -86,7 +84,7 @@ export default function PrivacyPolicyPage() {
           <article className="lg:col-span-8 space-y-10 text-sm text-[var(--text-secondary)] leading-relaxed">
             
             {/* Section 1: FERPA */}
-            <section id="ferpa" className="p-8 rounded-3xl bg-[#0c1525] border border-[var(--border)] space-y-4">
+            <section id="ferpa" className="p-8 rounded-3xl bg-[var(--bg-surface)] border border-[var(--border)] space-y-4">
               <h2 className="text-xl font-bold text-white flex items-center gap-2">
                 <span className="text-[var(--accent-green)] font-mono">01.</span>
                 FERPA & Student Educational Rights
@@ -94,7 +92,7 @@ export default function PrivacyPolicyPage() {
               <p>
                 EduFlow complies fully with the <strong>Family Educational Rights and Privacy Act (FERPA) (34 CFR Part 99)</strong>. As a "School Official" with legitimate educational interests, EduFlow maintains student education records solely for instructional delivery, grading assessments, and administrative analytics.
               </p>
-              <div className="p-4 rounded-xl bg-[#162238] border border-[var(--border)] text-xs text-white space-y-1.5">
+              <div className="p-4 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)] text-xs text-white space-y-1.5">
                 <div className="flex items-center gap-2 text-[var(--accent-green)] font-bold">
                   <CheckCircle2 size={14} /> Zero Data Selling Guarantee
                 </div>
@@ -105,7 +103,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             {/* Section 2: GDPR */}
-            <section id="gdpr" className="p-8 rounded-3xl bg-[#0c1525] border border-[var(--border)] space-y-4">
+            <section id="gdpr" className="p-8 rounded-3xl bg-[var(--bg-surface)] border border-[var(--border)] space-y-4">
               <h2 className="text-xl font-bold text-white flex items-center gap-2">
                 <span className="text-[var(--accent-blue)] font-mono">02.</span>
                 GDPR & Global Privacy Standards
@@ -116,7 +114,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             {/* Section 3: Information We Collect */}
-            <section id="collection" className="p-8 rounded-3xl bg-[#0c1525] border border-[var(--border)] space-y-4">
+            <section id="collection" className="p-8 rounded-3xl bg-[var(--bg-surface)] border border-[var(--border)] space-y-4">
               <h2 className="text-xl font-bold text-white flex items-center gap-2">
                 <span className="text-[var(--accent-purple)] font-mono">03.</span>
                 Information We Collect
@@ -130,7 +128,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             {/* Section 4: AES-256 Encryption */}
-            <section id="encryption" className="p-8 rounded-3xl bg-[#0c1525] border border-[var(--border)] space-y-4">
+            <section id="encryption" className="p-8 rounded-3xl bg-[var(--bg-surface)] border border-[var(--border)] space-y-4">
               <h2 className="text-xl font-bold text-white flex items-center gap-2">
                 <span className="text-[var(--accent-orange)] font-mono">04.</span>
                 AES-256 Encryption & Security Architecture
@@ -141,7 +139,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             {/* Section 5: AI Ethics */}
-            <section id="ai-ethics" className="p-8 rounded-3xl bg-[#0c1525] border border-[var(--border)] space-y-4">
+            <section id="ai-ethics" className="p-8 rounded-3xl bg-[var(--bg-surface)] border border-[var(--border)] space-y-4">
               <h2 className="text-xl font-bold text-white flex items-center gap-2">
                 <span className="text-[var(--accent-green)] font-mono">05.</span>
                 AI Assessment & Code Telemetry
@@ -152,7 +150,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             {/* Section 6: Cookies */}
-            <section id="cookies" className="p-8 rounded-3xl bg-[#0c1525] border border-[var(--border)] space-y-4">
+            <section id="cookies" className="p-8 rounded-3xl bg-[var(--bg-surface)] border border-[var(--border)] space-y-4">
               <h2 className="text-xl font-bold text-white flex items-center gap-2">
                 <span className="text-[var(--accent-blue)] font-mono">06.</span>
                 Cookies & Telemetry Logs
@@ -163,7 +161,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             {/* Section 7: Retention */}
-            <section id="retention" className="p-8 rounded-3xl bg-[#0c1525] border border-[var(--border)] space-y-4">
+            <section id="retention" className="p-8 rounded-3xl bg-[var(--bg-surface)] border border-[var(--border)] space-y-4">
               <h2 className="text-xl font-bold text-white flex items-center gap-2">
                 <span className="text-[var(--accent-purple)] font-mono">07.</span>
                 Data Retention & Right to Erasure
@@ -174,7 +172,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             {/* Section 8: Contact */}
-            <section id="contact" className="p-8 rounded-3xl bg-[#050912] border border-[var(--border)] space-y-4">
+            <section id="contact" className="p-8 rounded-3xl bg-[var(--bg-surface)] border border-[var(--border)] space-y-4">
               <h2 className="text-xl font-bold text-white">08. Data Protection Officer (DPO) Contact</h2>
               <p>
                 For privacy inquiries, FERPA record access requests, or security audits, contact our compliance team:
@@ -193,7 +191,7 @@ export default function PrivacyPolicyPage() {
       </div>
 
       {/* Footer */}
-      <footer className="w-full border-t border-[var(--border)] py-8 text-center text-xs text-[var(--text-muted)] bg-[#050912]">
+      <footer className="w-full border-t border-[var(--border)] py-8 text-center text-xs text-[var(--text-muted)] bg-[var(--bg-surface)]">
         © 2026 EduFlow LMS Technologies Inc. · All Rights Reserved.
       </footer>
     </div>

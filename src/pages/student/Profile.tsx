@@ -1,128 +1,208 @@
 import React, { useState } from 'react';
-import { User, Mail, Phone, Calendar, BookOpen, Clock, Activity, Edit2 } from 'lucide-react';
+import { User, Mail, Shield, BookOpen, Clock, Award, Key, Check, Save, Sun, Moon } from 'lucide-react';
 import { useAuth } from '../../auth/AuthContext';
+import { useTheme } from '../../context/ThemeContext';
 
-export default function Profile() {
+export default function StudentProfile() {
   const { user } = useAuth();
-  const [isEditing, setIsEditing] = useState(false);
+  const { theme, setTheme, isDark } = useTheme();
+  const [name, setName] = useState(user?.name || 'Prashant Kumar');
+  const [email, setEmail] = useState(user?.email || 'student@eduflow.com');
+  const [phone, setPhone] = useState('+1 (555) 349-2910');
+  const [saved, setSaved] = useState(false);
+
+  const handleSave = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSaved(true);
+    setTimeout(() => setSaved(false), 2500);
+  };
+
+  const initials = name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
 
   return (
-    <div className="animate-fade-in flex flex-col gap-6 w-full max-w-5xl mx-auto pb-10">
-      <header className="flex justify-between items-end">
-        <h1 className="text-display font-semibold text-[var(--text-primary)]">Student Profile</h1>
-        <button onClick={() => setIsEditing(!isEditing)} className="btn btn-secondary">
-          <Edit2 className="w-4 h-4 mr-2" /> {isEditing ? 'Cancel Edit' : 'Edit Profile'}
-        </button>
+    <div className="animate-fade-in flex flex-col gap-6 w-full max-w-4xl mx-auto pb-10">
+      {/* ── Page Header ────────────────────────────────────────────── */}
+      <header>
+        <h1 className="text-display" style={{ color: 'var(--text-primary)' }}>Student Profile & Settings</h1>
+        <p className="text-subhead" style={{ marginTop: 2 }}>Manage your institutional credentials, profile info, and account preferences.</p>
       </header>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 delay-100">
-        {/* Left Column - Avatar & Core Info */}
-        <div className="flex flex-col gap-6 md:col-span-1">
-          <section className="card flex flex-col items-center text-center p-8 gap-4">
-            <div className="w-32 h-32 rounded-full bg-gradient-to-br from-[var(--accent-blue)] to-[var(--accent-purple)] flex items-center justify-center text-4xl font-bold text-white shadow-lg border-4 border-[var(--bg-surface)]">
-              {user?.name ? user.name.split(' ').map(n => n[0]).join('').slice(0, 2) : 'ST'}
-            </div>
-            <div className="flex flex-col items-center gap-1">
-              <h2 className="text-title font-bold text-[var(--text-primary)]">{user?.name || 'Student Name'}</h2>
-              <span className="badge badge-blue mb-2">ID: {user?.studentId || 'STU001'}</span>
-              <p className="text-sm text-[var(--text-secondary)]">{user?.program || 'MCA'}</p>
-              <p className="text-xs text-[var(--text-muted)]">Semester {user?.semester || 3}</p>
-            </div>
-          </section>
-
-          <section className="card flex flex-col gap-4">
-            <h3 className="text-heading font-semibold border-b border-[var(--border)] pb-2">Learning Stats</h3>
-            <div className="flex flex-col gap-4">
-               <div className="flex justify-between items-center">
-                 <div className="flex items-center gap-2 text-[var(--text-secondary)]">
-                   <Activity className="w-4 h-4" /> <span className="text-sm">Average Score</span>
-                 </div>
-                 <span className="font-semibold text-[var(--accent-green)]">92%</span>
-               </div>
-               <div className="flex justify-between items-center">
-                 <div className="flex items-center gap-2 text-[var(--text-secondary)]">
-                   <BookOpen className="w-4 h-4" /> <span className="text-sm">Active Courses</span>
-                 </div>
-                 <span className="font-semibold">6</span>
-               </div>
-               <div className="flex justify-between items-center">
-                 <div className="flex items-center gap-2 text-[var(--text-secondary)]">
-                   <Clock className="w-4 h-4" /> <span className="text-sm">Hours Learned</span>
-                 </div>
-                 <span className="font-semibold">142 hrs</span>
-               </div>
-            </div>
-          </section>
+      {/* ── Profile Hero Card ──────────────────────────────────────── */}
+      <section className="card p-6 flex flex-col sm:flex-row items-center gap-6">
+        <div
+          style={{
+            width: 80,
+            height: 80,
+            borderRadius: '50%',
+            background: 'rgba(57,168,65,0.15)',
+            border: '2px solid rgba(57,168,65,0.4)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            fontSize: '1.75rem',
+            fontWeight: 800,
+            color: 'var(--accent-green)',
+            flexShrink: 0,
+          }}
+        >
+          {initials}
         </div>
 
-        {/* Right Column - Details */}
-        <div className="flex flex-col gap-6 md:col-span-2">
-          <section className="card flex flex-col gap-6 p-8">
-            <h3 className="text-title font-semibold mb-2">Personal Information</h3>
-            
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-6 gap-x-8">
-              <div className="flex flex-col gap-1.5">
-                <label className="text-xs text-[var(--text-secondary)] uppercase tracking-wider font-semibold flex items-center gap-2"><Mail className="w-3.5 h-3.5"/> Email Address</label>
-                {isEditing ? (
-                  <input type="email" defaultValue={user?.email} className="input-field" />
-                ) : (
-                  <p className="text-body font-medium">{user?.email}</p>
-                )}
-              </div>
-              <div className="flex flex-col gap-1.5">
-                <label className="text-xs text-[var(--text-secondary)] uppercase tracking-wider font-semibold flex items-center gap-2"><Phone className="w-3.5 h-3.5"/> Phone Number</label>
-                {isEditing ? (
-                  <input type="tel" defaultValue="+1 (555) 123-4567" className="input-field" />
-                ) : (
-                  <p className="text-body font-medium">+1 (555) 123-4567</p>
-                )}
-              </div>
-              <div className="flex flex-col gap-1.5">
-                <label className="text-xs text-[var(--text-secondary)] uppercase tracking-wider font-semibold flex items-center gap-2"><BookOpen className="w-3.5 h-3.5"/> Program</label>
-                {isEditing ? (
-                  <select className="input-field">
-                    <option>B.S. Computer Science</option>
-                    <option>B.A. Information Technology</option>
-                  </select>
-                ) : (
-                  <p className="text-body font-medium">B.S. Computer Science</p>
-                )}
-              </div>
-              <div className="flex flex-col gap-1.5">
-                <label className="text-xs text-[var(--text-secondary)] uppercase tracking-wider font-semibold flex items-center gap-2"><Calendar className="w-3.5 h-3.5"/> Join Date</label>
-                <p className="text-body font-medium">August 15, 2023</p>
-              </div>
-            </div>
+        <div className="flex-1 text-center sm:text-left">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 mb-1">
+            <h2 className="text-title" style={{ fontSize: '1.25rem' }}>{name}</h2>
+            <span className="badge badge-green">Verified Student</span>
+          </div>
+          <p className="text-caption mb-3" style={{ color: 'var(--text-secondary)' }}>
+            Student ID: <span className="font-mono text-[var(--text-primary)]">STU-2024-8841</span> · B.S. Computer Science
+          </p>
 
-            {isEditing && (
-              <div className="mt-4 pt-4 border-t border-[var(--border)] flex justify-end gap-3">
-                <button onClick={() => setIsEditing(false)} className="btn btn-ghost">Cancel</button>
-                <button onClick={() => setIsEditing(false)} className="btn btn-primary">Save Changes</button>
-              </div>
-            )}
-          </section>
-
-          <section className="card flex flex-col gap-4">
-            <h3 className="text-title font-semibold mb-2">Account Settings</h3>
-            <div className="flex flex-col gap-3">
-              <div className="flex justify-between items-center p-4 bg-[var(--bg-elevated)] rounded-lg border border-[var(--border)]">
-                <div className="flex flex-col">
-                  <span className="font-medium">Password & Security</span>
-                  <span className="text-xs text-[var(--text-secondary)]">Update password and 2FA settings</span>
-                </div>
-                <button className="btn btn-secondary btn-sm">Manage</button>
-              </div>
-              <div className="flex justify-between items-center p-4 bg-[var(--bg-elevated)] rounded-lg border border-[var(--border)]">
-                <div className="flex flex-col">
-                  <span className="font-medium">Notification Preferences</span>
-                  <span className="text-xs text-[var(--text-secondary)]">Manage email and push alerts</span>
-                </div>
-                <button className="btn btn-secondary btn-sm">Manage</button>
-              </div>
-            </div>
-          </section>
+          <div className="flex flex-wrap gap-4 justify-center sm:justify-start text-caption">
+            <span className="flex items-center gap-1.5" style={{ color: 'var(--text-secondary)' }}>
+              <BookOpen size={14} color="var(--accent-blue)" /> 6 Active Courses
+            </span>
+            <span className="flex items-center gap-1.5" style={{ color: 'var(--text-secondary)' }}>
+              <Award size={14} color="var(--accent-green)" /> 72% Avg Performance
+            </span>
+            <span className="flex items-center gap-1.5" style={{ color: 'var(--text-secondary)' }}>
+              <Clock size={14} color="var(--accent-purple)" /> 42h Total Time
+            </span>
+          </div>
         </div>
-      </div>
+      </section>
+
+      {/* ── Appearance & Radial Wave Theme Selector ──────────────────── */}
+      <section className="card p-6 flex flex-col gap-4">
+        <div className="border-b border-[var(--border)] pb-3">
+          <h3 className="text-heading">Interface Appearance & Theme</h3>
+          <p className="text-caption">Select your preferred color mode. Switches activate the signature radial wave transition.</p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <button
+            type="button"
+            onClick={(e) => setTheme('dark', e)}
+            className="p-4 rounded-2xl border text-left transition-all flex items-center justify-between cursor-pointer"
+            style={{
+              background: isDark ? 'var(--bg-elevated)' : 'transparent',
+              borderColor: isDark ? 'var(--accent-green)' : 'var(--border)',
+              boxShadow: isDark ? 'var(--shadow-card)' : 'none',
+            }}
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-[#0b111c] border border-[#1c283c] flex items-center justify-center text-[var(--accent-green)]">
+                <Moon size={18} />
+              </div>
+              <div>
+                <div className="text-body font-semibold text-[var(--text-primary)]">Dark Mode</div>
+                <div className="text-caption" style={{ color: 'var(--text-muted)' }}>High contrast canvas (#050912)</div>
+              </div>
+            </div>
+            {isDark && <Check size={18} color="var(--accent-green)" />}
+          </button>
+
+          <button
+            type="button"
+            onClick={(e) => setTheme('light', e)}
+            className="p-4 rounded-2xl border text-left transition-all flex items-center justify-between cursor-pointer"
+            style={{
+              background: !isDark ? 'var(--bg-elevated)' : 'transparent',
+              borderColor: !isDark ? 'var(--accent-green)' : 'var(--border)',
+              boxShadow: !isDark ? 'var(--shadow-card)' : 'none',
+            }}
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-white border border-[#cbd4cb] flex items-center justify-center text-[var(--accent-orange)]">
+                <Sun size={18} />
+              </div>
+              <div>
+                <div className="text-body font-semibold text-[var(--text-primary)]">Light Mode</div>
+                <div className="text-caption" style={{ color: 'var(--text-muted)' }}>Crisp editorial canvas (#F5F7F4)</div>
+              </div>
+            </div>
+            {!isDark && <Check size={18} color="var(--accent-green)" />}
+          </button>
+        </div>
+      </section>
+
+      {/* ── Personal Info Form ─────────────────────────────────────── */}
+      <form onSubmit={handleSave} className="card p-6 flex flex-col gap-5">
+        <div className="border-b border-[var(--border)] pb-3">
+          <h3 className="text-heading">Personal Information</h3>
+          <p className="text-caption">Update your contact information for institutional notifications.</p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="flex flex-col gap-1.5">
+            <label className="text-label" style={{ color: 'var(--text-secondary)' }}>Full Legal Name</label>
+            <input 
+              type="text" 
+              value={name} 
+              onChange={e => setName(e.target.value)}
+              className="input-field" 
+            />
+          </div>
+
+          <div className="flex flex-col gap-1.5">
+            <label className="text-label" style={{ color: 'var(--text-secondary)' }}>Institutional Email</label>
+            <input 
+              type="email" 
+              value={email} 
+              onChange={e => setEmail(e.target.value)}
+              className="input-field" 
+            />
+          </div>
+
+          <div className="flex flex-col gap-1.5">
+            <label className="text-label" style={{ color: 'var(--text-secondary)' }}>Contact Phone</label>
+            <input 
+              type="text" 
+              value={phone} 
+              onChange={e => setPhone(e.target.value)}
+              className="input-field" 
+            />
+          </div>
+
+          <div className="flex flex-col gap-1.5">
+            <label className="text-label" style={{ color: 'var(--text-secondary)' }}>Academic Major</label>
+            <input 
+              type="text" 
+              disabled 
+              value="Computer Science & Systems Architecture"
+              className="input-field" 
+              style={{ opacity: 0.7, cursor: 'not-allowed' }}
+            />
+          </div>
+        </div>
+
+        <div className="flex justify-end gap-3 pt-3 border-t border-[var(--border)]">
+          <button type="submit" className="btn btn-primary">
+            {saved ? <><Check size={16} /> Changes Saved</> : <><Save size={16} /> Save Changes</>}
+          </button>
+        </div>
+      </form>
+
+      {/* ── Security & Authentication Card ─────────────────────────── */}
+      <section className="card p-6 flex flex-col gap-4">
+        <div className="border-b border-[var(--border)] pb-3">
+          <h3 className="text-heading flex items-center gap-2">
+            <Key size={16} color="var(--accent-green)" /> Security & Password
+          </h3>
+          <p className="text-caption">Protect your account with multi-factor authentication and strong credentials.</p>
+        </div>
+
+        <div className="flex items-center justify-between p-4 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)]">
+          <div>
+            <div className="text-body font-semibold text-[var(--text-primary)]">Password Authentication</div>
+            <div className="text-caption">Last rotated 30 days ago</div>
+          </div>
+          <button type="button" className="btn btn-secondary btn-sm">
+            Change Password
+          </button>
+        </div>
+      </section>
     </div>
   );
 }
+
+export { StudentProfile };

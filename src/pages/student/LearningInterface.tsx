@@ -1,10 +1,13 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, CheckCircle, Circle, Menu, X, Copy, Check } from 'lucide-react';
+import {
+  ChevronLeft, ChevronRight, CheckCircle2, Circle, Menu, X,
+  Copy, Check, Terminal, Sparkles, ArrowLeft
+} from 'lucide-react';
 import { COURSES } from '../../data/mockCourses';
 
 export function LearningInterface() {
-  const { lessonId } = useParams();
+  const { lessonId } = useParams<{ lessonId: string }>();
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -18,16 +21,16 @@ export function LearningInterface() {
     'for i in range(5):',
     '    print(f"Iteration: {i}")',
     '',
-    '# Iterating over a list',
+    '# Iterating over a list of items',
     'fruits = ["apple", "banana", "cherry"]',
     'for fruit in fruits:',
     '    print(f"Fruit: {fruit}")',
     '',
-    '# Enumerate for index + value',
+    '# Enumerate for index + value access',
     'for index, fruit in enumerate(fruits):',
     '    print(f"{index}: {fruit}")',
     '',
-    '# List comprehension (Pythonic way)',
+    '# List comprehension (Pythonic paradigm)',
     'squares = [x**2 for x in range(10)]',
     'print(squares)  # [0, 1, 4, 9, 16, 25, 36, 49, 64, 81]',
   ].join('\n');
@@ -38,31 +41,36 @@ export function LearningInterface() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  // Token-based syntax highlighting
   const highlightLine = (line: string, i: number) => {
     const isComment = line.trim().startsWith('#');
-    const isKeyword = /^(for|if|else|in|range|def|return|import|from|with|while|try|except)\b/.test(line.trim().split(' ')[0]);
-
-    let color = 'var(--text-primary)';
-    if (isComment) color = '#8b949e';
-    else if (line.trim().startsWith('fruits') || line.trim().startsWith('squares')) color = '#e2e8f0';
 
     return (
       <div key={i} style={{ display: 'flex', alignItems: 'flex-start' }}>
-        <span style={{ color: '#4a5568', fontSize: '0.75rem', marginRight: 16, minWidth: 24, userSelect: 'none', textAlign: 'right', lineHeight: '1.7' }}>
+        <span
+          style={{
+            color: 'var(--text-muted)',
+            fontSize: '0.75rem',
+            marginRight: 16,
+            minWidth: 24,
+            userSelect: 'none',
+            textAlign: 'right',
+            lineHeight: '1.7',
+            fontFamily: 'monospace',
+          }}
+        >
           {i + 1}
         </span>
         <span style={{ color: isComment ? '#8b949e' : 'inherit', whiteSpace: 'pre' }}>
           {line.split(/('.*?'|".*?"|f".*?"|#.*$|\b(?:for|in|range|print|def|return|import|if|else|while)\b)/g).map((part, j) => {
             if (!part) return null;
             if (/^(for|in|range|print|def|return|import|if|else|while)$/.test(part)) {
-              return <span key={j} style={{ color: '#ff7b72' }}>{part}</span>;
+              return <span key={j} style={{ color: 'var(--accent-green)', fontWeight: 600 }}>{part}</span>;
             }
             if (/^('.*?'|".*?"|f".*?")$/.test(part)) {
-              return <span key={j} style={{ color: '#a5d6ff' }}>{part}</span>;
+              return <span key={j} style={{ color: '#60a5fa' }}>{part}</span>;
             }
             if (part.startsWith('#')) {
-              return <span key={j} style={{ color: '#8b949e' }}>{part}</span>;
+              return <span key={j} style={{ color: 'var(--text-muted)' }}>{part}</span>;
             }
             return <span key={j}>{part}</span>;
           })}
@@ -75,225 +83,254 @@ export function LearningInterface() {
     <div
       className="animate-fade-in"
       style={{
-        position: 'fixed', inset: 0,
+        position: 'fixed',
+        inset: 0,
         background: 'var(--bg-base)',
-        display: 'flex', flexDirection: 'column',
-        zIndex: 50, overflow: 'hidden',
+        display: 'flex',
+        flexDirection: 'column',
+        zIndex: 50,
+        overflow: 'hidden',
       }}
     >
-      {/* Top bar */}
-      <header style={{
-        height: 56,
-        borderBottom: '1px solid var(--border)',
-        background: 'var(--bg-surface)',
-        display: 'flex', alignItems: 'center',
-        justifyContent: 'space-between',
-        paddingInline: 20,
-        flexShrink: 0,
-      }}>
+      {/* ── Top Runner Bar ────────────────────────────────────────── */}
+      <header
+        style={{
+          height: 58,
+          borderBottom: '1px solid var(--border)',
+          background: 'var(--bg-surface)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          paddingInline: 20,
+          flexShrink: 0,
+        }}
+      >
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <button
             onClick={() => navigate(-1)}
             className="btn btn-ghost btn-sm"
-            style={{ padding: 6 }}
+            style={{ padding: 6, borderRadius: 8 }}
+            title="Go back"
           >
-            <ChevronLeft size={18} />
+            <ArrowLeft size={16} />
           </button>
           <div>
-            <div className="text-label" style={{ color: 'var(--text-muted)' }}>Course</div>
+            <div className="text-caption" style={{ color: 'var(--text-muted)', lineHeight: 1 }}>Course</div>
             <div className="text-body" style={{ color: 'var(--text-primary)', fontWeight: 600 }}>{course.title}</div>
           </div>
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <div style={{ width: 120, height: 6, background: 'var(--bg-elevated)', borderRadius: 99, overflow: 'hidden' }}>
-              <div style={{ width: `${progress}%`, height: '100%', background: 'var(--accent-green)', borderRadius: 99, transition: 'width 0.5s ease' }} />
+          <div className="hidden sm:flex items-center gap-3">
+            <div style={{ width: 100, height: 6, background: 'var(--bg-elevated)', borderRadius: 99, overflow: 'hidden' }}>
+              <div style={{ width: `${progress}%`, height: '100%', background: 'var(--accent-green)', borderRadius: 99 }} />
             </div>
-            <span className="text-caption" style={{ color: 'var(--text-secondary)', fontWeight: 600 }}>{progress}%</span>
+            <span className="text-caption" style={{ color: 'var(--text-primary)', fontWeight: 600 }}>{progress}%</span>
           </div>
+
           <button
             onClick={() => setSidebarOpen(v => !v)}
             className="btn btn-ghost btn-sm"
-            style={{ padding: 6 }}
+            style={{ padding: 6, borderRadius: 8 }}
+            title="Toggle Curriculum Drawer"
           >
             {sidebarOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
       </header>
 
-      {/* Content area */}
+      {/* ── Main Learning View Area ───────────────────────────────── */}
       <div style={{ display: 'flex', flex: 1, overflow: 'hidden', position: 'relative' }}>
-        {/* Left: Lesson content */}
-        <main style={{
-          flex: 1, overflowY: 'auto',
-          paddingBottom: 100,
-        }}>
-          <div style={{ maxWidth: 760, margin: '0 auto', padding: '40px 32px' }}>
-            {/* Breadcrumb */}
-            <div className="text-caption" style={{ color: 'var(--accent-blue)', fontWeight: 600, marginBottom: 8 }}>
-              Unit 2 · Control Flow
+        
+        {/* Left: Focused Lesson Content */}
+        <main
+          style={{
+            flex: 1,
+            overflowY: 'auto',
+            paddingBottom: 80,
+          }}
+        >
+          <div style={{ maxWidth: 760, margin: '0 auto', padding: '36px 24px' }}>
+            {/* Unit Breadcrumb */}
+            <div className="flex items-center gap-2 mb-2">
+              <span className="badge badge-green" style={{ fontSize: '0.625rem' }}>Unit 3</span>
+              <span className="text-caption" style={{ color: 'var(--text-muted)' }}>Functions & Scope</span>
             </div>
 
-            {/* Title */}
-            <h1 className="text-title" style={{ color: 'var(--text-primary)', marginBottom: 24 }}>
-              For Loops in Python
+            {/* Lesson Title */}
+            <h1 className="text-display" style={{ fontSize: '1.75rem', marginBottom: 20 }}>
+              For Loops & Iteration Mechanics
             </h1>
 
-            {/* Body */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 20, marginBottom: 32 }}>
-              <p className="text-body" style={{ color: 'var(--text-secondary)', lineHeight: 1.8 }}>
-                A <code style={{ background: 'var(--bg-elevated)', color: 'var(--accent-orange)', padding: '2px 6px', borderRadius: 6, border: '1px solid var(--border)', fontSize: '0.8rem' }}>for</code> loop
-                is used for iterating over a sequence — a list, tuple, dictionary, set, or string. Python's
-                for loop works more like an iterator method found in other object-oriented programming languages.
+            {/* Explanation Body */}
+            <div className="flex flex-col gap-4 text-body" style={{ color: 'var(--text-secondary)', lineHeight: 1.75, marginBottom: 28 }}>
+              <p>
+                A <code style={{ background: 'var(--bg-elevated)', color: 'var(--accent-green)', padding: '2px 6px', borderRadius: 4, border: '1px solid var(--border)', fontSize: '0.8rem', fontFamily: 'monospace' }}>for</code> loop
+                is used for iterating over a sequence — such as a list, tuple, dictionary, set, or string. Unlike traditional index-counter loops in C/Java, Python's for loop operates as an iterator over iterable items.
               </p>
-              <p className="text-body" style={{ color: 'var(--text-secondary)', lineHeight: 1.8 }}>
-                The <code style={{ background: 'var(--bg-elevated)', color: 'var(--accent-orange)', padding: '2px 6px', borderRadius: 6, border: '1px solid var(--border)', fontSize: '0.8rem' }}>range()</code> function
-                is commonly used with for loops to generate a sequence of numbers. It generates numbers
-                starting from 0 (by default) up to but not including the specified value.
+              <p>
+                The <code style={{ background: 'var(--bg-elevated)', color: 'var(--accent-green)', padding: '2px 6px', borderRadius: 4, border: '1px solid var(--border)', fontSize: '0.8rem', fontFamily: 'monospace' }}>range()</code> function
+                generates an immutable sequence of numbers starting from 0 (by default) up to but not including the specified endpoint.
               </p>
             </div>
 
-            {/* Code block */}
-            <div style={{ borderRadius: 14, overflow: 'hidden', border: '1px solid var(--border)', marginBottom: 32 }}>
-              {/* Code toolbar */}
-              <div style={{
-                display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-                padding: '10px 16px',
-                background: '#0a1628',
-                borderBottom: '1px solid var(--border)',
-              }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <div style={{ display: 'flex', gap: 5 }}>
-                    {['#ff5f57', '#ffbd2e', '#28c840'].map(c => (
-                      <div key={c} style={{ width: 10, height: 10, borderRadius: '50%', background: c }} />
-                    ))}
-                  </div>
+            {/* Syntax Highlighted Code Block */}
+            <div style={{ borderRadius: 'var(--radius-md)', overflow: 'hidden', border: '1px solid var(--border)', marginBottom: 28 }}>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  padding: '8px 16px',
+                  background: '#090e18',
+                  borderBottom: '1px solid var(--border)',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#ff5f57' }} />
+                  <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#ffbd2e' }} />
+                  <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#28c840' }} />
                   <span style={{ fontSize: '0.75rem', fontFamily: 'monospace', color: 'var(--text-muted)', marginLeft: 8 }}>
-                    for_loops.py
+                    for_loops_example.py
                   </span>
                 </div>
                 <button
                   onClick={copyToClipboard}
-                  style={{
-                    display: 'flex', alignItems: 'center', gap: 5,
-                    background: 'none', border: 'none', cursor: 'pointer',
-                    color: copied ? 'var(--accent-green)' : 'var(--text-muted)',
-                    fontSize: '0.75rem', fontFamily: 'monospace',
-                    transition: 'color 0.2s',
-                  }}
+                  className="btn btn-ghost btn-sm"
+                  style={{ fontSize: '0.75rem', padding: '2px 8px', height: 'auto' }}
                 >
-                  {copied ? <Check size={13} /> : <Copy size={13} />}
-                  {copied ? 'Copied!' : 'Copy'}
+                  {copied ? <Check size={12} color="var(--accent-green)" /> : <Copy size={12} />}
+                  <span>{copied ? 'Copied' : 'Copy'}</span>
                 </button>
               </div>
-              {/* Code content */}
-              <div style={{
-                background: '#0d1117',
-                padding: '20px 16px',
-                overflowX: 'auto',
-                fontFamily: "'JetBrains Mono', 'Fira Code', monospace",
-                fontSize: '0.8125rem',
-                lineHeight: 1.7,
-                color: '#e2e8f0',
-              }}>
+
+              <div
+                style={{
+                  background: '#080d16',
+                  padding: '16px 18px',
+                  overflowX: 'auto',
+                  fontFamily: "'JetBrains Mono', monospace",
+                  fontSize: '0.8125rem',
+                  lineHeight: 1.7,
+                  color: '#e2e8f0',
+                }}
+              >
                 {codeContent.split('\n').map((line, i) => highlightLine(line, i))}
               </div>
             </div>
 
-            {/* Challenge box */}
-            <div style={{
-              padding: 20,
-              borderRadius: 14,
-              background: 'rgba(59,130,246,0.08)',
-              border: '1px solid rgba(59,130,246,0.2)',
-              marginBottom: 40,
-            }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-                <span style={{ fontSize: '1.1rem' }}>💡</span>
-                <span className="text-subhead" style={{ color: 'var(--accent-blue)', fontWeight: 600 }}>Quick Challenge</span>
+            {/* Practice Challenge Box */}
+            <div
+              className="p-4 rounded-xl mb-8"
+              style={{
+                background: 'rgba(57,168,65,0.06)',
+                border: '1px solid rgba(57,168,65,0.25)',
+              }}
+            >
+              <div className="flex items-center gap-2 mb-1.5">
+                <Sparkles size={16} color="var(--accent-green)" />
+                <span className="text-subhead" style={{ color: 'var(--accent-green)', fontWeight: 600 }}>Quick Practice Challenge</span>
               </div>
-              <p className="text-body" style={{ color: 'var(--text-secondary)', lineHeight: 1.7 }}>
-                Modify the list comprehension to generate the first 10 cubic numbers (x³) instead of squares.
-                What single change do you need to make?
+              <p className="text-body" style={{ color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+                Refactor the list comprehension above to produce only odd squares for integers between 1 and 20. Hint: Combine with an <code style={{ color: 'var(--text-primary)', fontFamily: 'monospace' }}>if x % 2 != 0</code> clause.
               </p>
             </div>
 
-            {/* Navigation buttons */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <button className="btn btn-secondary" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <ChevronLeft size={16} /> Previous
+            {/* Bottom Controls */}
+            <div className="flex justify-between items-center pt-4 border-t border-[var(--border)]">
+              <button
+                onClick={() => navigate(-1)}
+                className="btn btn-secondary btn-sm"
+              >
+                <ChevronLeft size={16} /> Previous Lesson
               </button>
               <button
-                className="btn btn-primary"
                 onClick={() => setCompleted(true)}
-                style={{ display: 'flex', alignItems: 'center', gap: 8 }}
+                className="btn btn-primary"
               >
-                {completed ? <><Check size={16} /> Completed!</> : 'Mark Complete & Next'}
-                {!completed && <ChevronRight size={16} />}
+                {completed ? <><Check size={16} /> Completed!</> : <>Mark Complete & Next <ChevronRight size={16} /></>}
               </button>
             </div>
           </div>
         </main>
 
-        {/* Right: Course contents panel */}
-        <aside style={{
-          width: 280,
-          background: 'var(--bg-surface)',
-          borderLeft: '1px solid var(--border)',
-          display: 'flex', flexDirection: 'column',
-          flexShrink: 0,
-          // On mobile: overlay
-          position: sidebarOpen ? 'absolute' : 'relative',
-          right: 0, top: 0, bottom: 0,
-          zIndex: 30,
-          transform: sidebarOpen ? 'translateX(0)' : undefined,
-        }}>
-          <div style={{
-            padding: '16px 16px 12px',
-            borderBottom: '1px solid var(--border)',
-            display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-          }}>
-            <span className="text-subhead" style={{ fontWeight: 600, color: 'var(--text-primary)' }}>Course Contents</span>
-            <button className="btn btn-ghost btn-sm" onClick={() => setSidebarOpen(false)} style={{ padding: 4 }}>
+        {/* Right: Course Contents Sidebar / Drawer */}
+        <aside
+          style={{
+            width: 280,
+            background: 'var(--bg-surface)',
+            borderLeft: '1px solid var(--border)',
+            display: 'flex',
+            flexDirection: 'column',
+            flexShrink: 0,
+            position: sidebarOpen ? 'absolute' : 'relative',
+            right: 0,
+            top: 0,
+            bottom: 0,
+            zIndex: 30,
+            boxShadow: sidebarOpen ? 'var(--shadow-dropdown)' : 'none',
+          }}
+        >
+          <div
+            style={{
+              padding: '14px 16px',
+              borderBottom: '1px solid var(--border)',
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+            }}
+          >
+            <span className="text-subhead" style={{ fontWeight: 600, color: 'var(--text-primary)' }}>
+              Course Syllabus
+            </span>
+            <button
+              className="btn btn-ghost btn-sm"
+              onClick={() => setSidebarOpen(false)}
+              style={{ padding: 4 }}
+            >
               <X size={14} />
             </button>
           </div>
-          <div style={{ flex: 1, overflowY: 'auto', padding: '12px 8px' }}>
+
+          <div style={{ flex: 1, overflowY: 'auto', padding: '12px 10px' }}>
             {(course?.units || []).map((unit, ui) => (
               <div key={ui} style={{ marginBottom: 16 }}>
-                <div className="text-label" style={{ color: 'var(--text-muted)', padding: '0 8px 6px' }}>{unit.title}</div>
+                <div className="text-label" style={{ padding: '0 6px 6px', color: 'var(--text-muted)' }}>
+                  {unit.title}
+                </div>
                 {(unit?.lessons || []).map((lesson, li) => {
                   const isCurrent = lesson.id === 'l-007';
                   return (
                     <div
                       key={li}
                       style={{
-                        display: 'flex', alignItems: 'flex-start', gap: 10,
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 8,
                         padding: '8px 10px',
-                        borderRadius: 10,
-                        background: isCurrent ? 'var(--bg-elevated)' : 'transparent',
-                        border: isCurrent ? '1px solid var(--border-light)' : '1px solid transparent',
+                        borderRadius: 8,
+                        background: isCurrent ? 'rgba(57,168,65,0.12)' : 'transparent',
+                        border: isCurrent ? '1px solid var(--accent-green)' : '1px solid transparent',
                         cursor: 'pointer',
-                        transition: 'background 0.15s',
                         marginBottom: 2,
+                        transition: 'background 0.15s ease',
                       }}
                     >
-                      <div style={{ marginTop: 1, flexShrink: 0 }}>
-                        {lesson.completed ? (
-                          <CheckCircle size={15} color="var(--accent-green)" fill="rgba(57,168,65,0.2)" />
-                        ) : isCurrent ? (
-                          <Circle size={15} color="var(--accent-green)" />
-                        ) : (
-                          <Circle size={15} color="var(--text-muted)" />
-                        )}
-                      </div>
-                      <span className="text-body" style={{
-                        color: isCurrent ? 'var(--text-primary)' : lesson.completed ? 'var(--text-secondary)' : 'var(--text-muted)',
-                        fontWeight: isCurrent ? 600 : 400,
-                        fontSize: '0.8125rem',
-                        lineHeight: 1.4,
-                      }}>
+                      {lesson.completed ? (
+                        <CheckCircle2 size={15} color="var(--accent-green)" />
+                      ) : isCurrent ? (
+                        <Circle size={15} color="var(--accent-green)" />
+                      ) : (
+                        <Circle size={15} color="var(--text-muted)" />
+                      )}
+                      <span
+                        style={{
+                          fontSize: '0.8125rem',
+                          color: isCurrent ? 'var(--text-primary)' : lesson.completed ? 'var(--text-secondary)' : 'var(--text-muted)',
+                          fontWeight: isCurrent ? 600 : 400,
+                          lineHeight: 1.3,
+                        }}
+                      >
                         {lesson.title}
                       </span>
                     </div>
@@ -307,3 +344,5 @@ export function LearningInterface() {
     </div>
   );
 }
+
+export default LearningInterface;

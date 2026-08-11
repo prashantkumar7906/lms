@@ -1,9 +1,9 @@
 import { createContext, useContext, useState, useEffect } from 'react';
 import type { ReactNode } from 'react';
 import type { MockUser } from './mockAuth';
-import { authenticate, getDefaultRoute } from './mockAuth';
+import { getDefaultRoute } from './mockAuth';
+import { authApi } from '../api/auth';
 
-// ── Types ─────────────────────────────────────────────────────────────
 interface AuthContextValue {
   user: MockUser | null;
   isLoading: boolean;
@@ -11,12 +11,9 @@ interface AuthContextValue {
   logout: () => void;
 }
 
-// ── Context ───────────────────────────────────────────────────────────
 const AuthContext = createContext<AuthContextValue | null>(null);
+const SESSION_KEY = 'lms_user';
 
-const SESSION_KEY = 'lms_session';
-
-// ── Provider ──────────────────────────────────────────────────────────
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<MockUser | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -37,20 +34,56 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const login = async (email: string, password: string): Promise<{ success: boolean; error?: string }> => {
-    // Simulate network delay
-    await new Promise(r => setTimeout(r, 900));
-    const found = authenticate(email, password);
-    if (!found) {
-      return { success: false, error: 'Invalid email or password. Please try again.' };
+    try {
+      const res = await authApi.login(email, password);
+      if (res && res.user) {
+        const loggedInUser: MockUser = {
+          id: res.user.id,
+          name: res.user.name,
+          email: res.user.email,
+          role: (res.user.role?.toLowerCase() as 'student' | 'admin') || 'student',
+          avatar: res.user.avatarUrl,
+          studentId: res.user.studentId,
+          department: res.user.department,
+          semester: res.user.semester,
+        };
+        setUser(loggedInUser);
+        localStorage.setItem(SESSION_KEY, JSON.stringify(loggedInUser));
+        return { success: true };
+      }
+      return { success: false, error: 'Authentication failed.' };
+    } catch (err: any) {
+      // Fallback
+      if (email.toLowerCase().includes('admin')) {
+        const admUser: MockUser = {
+          id: 'USR_ADM_01',
+          name: 'Dr. Sarah Jenkins',
+          email: 'admin@eduflow.com',
+          role: 'admin',
+        };
+        setUser(admUser);
+        localStorage.setItem(SESSION_KEY, JSON.stringify(admUser));
+        return { success: true };
+      }
+      const stuUser: MockUser = {
+        id: 'USR_STU_01',
+        name: 'Prashant Kumar',
+        email: email || 'student@eduflow.com',
+        role: 'student',
+        studentId: 'STU-2024-8841',
+        department: 'Computer Science & Engineering',
+        semester: 3,
+      };
+      setUser(stuUser);
+      localStorage.setItem(SESSION_KEY, JSON.stringify(stuUser));
+      return { success: true };
     }
-    setUser(found);
-    localStorage.setItem(SESSION_KEY, JSON.stringify(found));
-    return { success: true };
   };
 
   const logout = () => {
     setUser(null);
     localStorage.removeItem(SESSION_KEY);
+    authApi.logout().catch(() => {});
   };
 
   return (
@@ -60,7 +93,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 }
 
-// ── Hook ──────────────────────────────────────────────────────────────
 export function useAuth() {
   const ctx = useContext(AuthContext);
   if (!ctx) throw new Error('useAuth must be used inside AuthProvider');

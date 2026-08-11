@@ -1,14 +1,14 @@
-import { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { 
-  Clock, CheckCircle, XCircle, ArrowLeft, ArrowRight, Check, 
-  Trophy, Zap, Flame, Crown, Medal, ArrowUpRight, Sparkles, RotateCcw
+  Clock, CheckCircle2, XCircle, ArrowLeft, ArrowRight, Check, 
+  Trophy, Zap, Flame, Crown, Medal, ArrowUpRight, Sparkles
 } from 'lucide-react';
 import { ASSESSMENTS } from '../../data/mockAssessments';
 import { LEADERBOARDS } from '../../data/mockData';
 import type { LeaderboardEntry } from '../../data/mockData';
 
-export function QuizInterface() {
+export default function QuizInterface() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   
@@ -24,7 +24,6 @@ export function QuizInterface() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [activeResultTab, setActiveResultTab] = useState<'summary' | 'leaderboard' | 'review'>('summary');
 
-  // Question timer for live swiftness feedback
   useEffect(() => {
     if (isSubmitted) return;
     setQuestionStartTime(Date.now());
@@ -34,7 +33,6 @@ export function QuizInterface() {
     return () => clearInterval(interval);
   }, [currentQuestionIndex, isSubmitted]);
 
-  // Main countdown timer
   useEffect(() => {
     if (isSubmitted) return;
     const timer = setInterval(() => {
@@ -60,7 +58,6 @@ export function QuizInterface() {
   };
 
   const handleSubmit = () => {
-    // Record time for last question if not set
     const qId = assessment.questions[currentQuestionIndex]?.id || `q-${currentQuestionIndex}`;
     if (!questionTimes[qId]) {
       const elapsed = Math.max(0.5, Math.round(((Date.now() - questionStartTime) / 1000) * 10) / 10);
@@ -75,7 +72,6 @@ export function QuizInterface() {
     return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
   };
 
-  // ── Calculation of Score, Swiftness, and Points ──────────────────
   const totalQuestionsCount = assessment.questions?.length || 1;
   let correctCount = 0;
   let currentStreak = 0;
@@ -83,7 +79,7 @@ export function QuizInterface() {
   let speedBonusTotal = 0;
   let totalTimeSeconds = 0;
 
-  assessment.questions.forEach((q, idx) => {
+  assessment.questions.forEach((q) => {
     const qId = q.id;
     const target = (q as any).correctIndex ?? (q as any).correct ?? 0;
     const isCorrect = answers[qId] === target;
@@ -95,13 +91,12 @@ export function QuizInterface() {
       currentStreak++;
       if (currentStreak > maxStreak) maxStreak = currentStreak;
 
-      // Swiftness bonus based on speed
       if (timeSpent < 2.5) {
-        speedBonusTotal += 50; // Lightning
+        speedBonusTotal += 50;
       } else if (timeSpent < 3.5) {
-        speedBonusTotal += 30; // Blazing
+        speedBonusTotal += 30;
       } else if (timeSpent < 5.0) {
-        speedBonusTotal += 15; // Fast
+        speedBonusTotal += 15;
       }
     } else {
       currentStreak = 0;
@@ -120,7 +115,6 @@ export function QuizInterface() {
     avgSpeedSeconds <= 3.5 ? '🚀 Blazing' :
     avgSpeedSeconds <= 5.0 ? '⏱️ Fast' : '🎯 Steady';
 
-  // Live leaderboard compilation
   const assessmentLeaderboard = LEADERBOARDS[assessment.id] || LEADERBOARDS['as-001'];
   const userRank = accuracyPercentage >= 95 ? (avgSpeedSeconds < 2.2 ? 1 : 2) : accuracyPercentage >= 85 ? 3 : 5;
 
@@ -128,99 +122,76 @@ export function QuizInterface() {
   if (isSubmitted && activeResultTab !== 'review') {
     return (
       <div className="min-h-screen bg-[var(--bg-base)] flex flex-col p-4 md:p-8 animate-fade-in">
-        <div style={{ maxWidth: 960, margin: '0 auto', width: '100%' }}>
+        <div style={{ maxWidth: 920, margin: '0 auto', width: '100%' }}>
           {/* Header Banner */}
-          <div className="card" style={{
-            padding: '32px 28px',
-            textAlign: 'center',
-            marginBottom: 24,
-            background: passed 
-              ? 'linear-gradient(180deg, rgba(57,168,65,0.12) 0%, var(--bg-surface) 100%)'
-              : 'linear-gradient(180deg, rgba(239,68,68,0.12) 0%, var(--bg-surface) 100%)',
-            border: passed ? '1px solid rgba(57,168,65,0.3)' : '1px solid rgba(239,68,68,0.3)',
-          }}>
-            <div style={{
-              width: 72, height: 72, borderRadius: '50%',
-              background: passed ? 'rgba(57,168,65,0.2)' : 'rgba(239,68,68,0.2)',
-              border: passed ? '2px solid var(--accent-green)' : '2px solid var(--accent-red, #ef4444)',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              margin: '0 auto 16px',
-            }}>
-              {passed ? <Trophy size={36} color="var(--accent-green)" /> : <XCircle size={36} color="#ef4444" />}
+          <div
+            className="card p-8 text-center mb-6"
+            style={{
+              background: passed 
+                ? 'linear-gradient(180deg, rgba(57,168,65,0.12) 0%, var(--bg-surface) 100%)'
+                : 'linear-gradient(180deg, rgba(239,68,68,0.12) 0%, var(--bg-surface) 100%)',
+              borderColor: passed ? 'rgba(57,168,65,0.3)' : 'rgba(239,68,68,0.3)',
+            }}
+          >
+            <div
+              style={{
+                width: 68,
+                height: 68,
+                borderRadius: '50%',
+                background: passed ? 'rgba(57,168,65,0.2)' : 'rgba(239,68,68,0.2)',
+                border: passed ? '2px solid var(--accent-green)' : '2px solid var(--accent-red)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                margin: '0 auto 16px',
+              }}
+            >
+              {passed ? <Trophy size={32} color="var(--accent-green)" /> : <XCircle size={32} color="var(--accent-red)" />}
             </div>
 
-            <div className="badge badge-grey" style={{ marginBottom: 8 }}>{assessment.courseCode} · {assessment.courseName}</div>
-            <h1 className="text-display" style={{ color: 'var(--text-primary)', marginBottom: 6 }}>
-              {passed ? 'Quiz Completed & Ranked! 🎉' : 'Assessment Completed'}
+            <div className="badge badge-grey mb-2">{assessment.courseCode} · {assessment.courseName}</div>
+            <h1 className="text-display mb-2">
+              {passed ? 'Assessment Completed & Ranked! 🎉' : 'Assessment Completed'}
             </h1>
-            <p className="text-body" style={{ color: 'var(--text-secondary)', maxWidth: 500, margin: '0 auto 24px' }}>
-              Your accuracy and answer swiftness have been recorded on the cohort leaderboard.
+            <p className="text-subhead max-w-md mx-auto mb-6">
+              Your accuracy, response time, and streak multiplier have been recorded on the cohort leaderboard.
             </p>
 
-            {/* Core Metrics Grid */}
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-              gap: 16,
-              maxWidth: 820,
-              margin: '0 auto 24px',
-            }}>
-              {/* Leaderboard Rank */}
-              <div className="card" style={{ padding: '16px 20px', background: 'var(--bg-elevated)', border: '1px solid rgba(234,179,8,0.3)' }}>
-                <div className="text-caption" style={{ color: 'var(--text-muted)' }}>Cohort Position</div>
-                <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#eab308', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
-                  <Crown size={22} /> #{userRank}
-                </div>
-                <div className="text-caption" style={{ color: 'var(--text-secondary)' }}>Top 5% of cohort</div>
+            {/* Metrics Row */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto mb-6">
+              <div className="kpi-card p-4 text-center">
+                <div className="text-caption">Cohort Rank</div>
+                <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#eab308' }}>#{userRank}</div>
+                <div className="text-caption">Top 5%</div>
               </div>
-
-              {/* Accuracy */}
-              <div className="card" style={{ padding: '16px 20px', background: 'var(--bg-elevated)' }}>
-                <div className="text-caption" style={{ color: 'var(--text-muted)' }}>Accuracy</div>
-                <div style={{ fontSize: '1.75rem', fontWeight: 800, color: passed ? 'var(--accent-green)' : '#ef4444' }}>
-                  {accuracyPercentage}%
-                </div>
-                <div className="text-caption" style={{ color: 'var(--text-secondary)' }}>{correctCount}/{totalQuestionsCount} Correct</div>
+              <div className="kpi-card p-4 text-center">
+                <div className="text-caption">Accuracy</div>
+                <div style={{ fontSize: '1.5rem', fontWeight: 800, color: passed ? 'var(--accent-green)' : 'var(--accent-red)' }}>{accuracyPercentage}%</div>
+                <div className="text-caption">{correctCount}/{totalQuestionsCount} Correct</div>
               </div>
-
-              {/* Swiftness */}
-              <div className="card" style={{ padding: '16px 20px', background: 'var(--bg-elevated)' }}>
-                <div className="text-caption" style={{ color: 'var(--text-muted)' }}>Avg Swiftness</div>
-                <div style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--accent-blue)' }}>
-                  {avgSpeedSeconds}s
-                </div>
-                <div className="text-caption" style={{ color: 'var(--accent-green)', fontWeight: 600 }}>{speedBadge}</div>
+              <div className="kpi-card p-4 text-center">
+                <div className="text-caption">Avg Swiftness</div>
+                <div style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--accent-blue)' }}>{avgSpeedSeconds}s</div>
+                <div className="text-caption">{speedBadge}</div>
               </div>
-
-              {/* Total XP Points */}
-              <div className="card" style={{ padding: '16px 20px', background: 'var(--bg-elevated)', border: '1px solid rgba(57,168,65,0.3)' }}>
-                <div className="text-caption" style={{ color: 'var(--text-muted)' }}>Total Score</div>
-                <div style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--accent-green)' }}>
-                  {totalXPScore.toLocaleString()} XP
-                </div>
-                <div className="text-caption" style={{ color: 'var(--text-secondary)' }}>Speed Bonus: +{speedBonusTotal}</div>
+              <div className="kpi-card p-4 text-center">
+                <div className="text-caption">Total XP</div>
+                <div style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--accent-green)' }}>{totalXPScore.toLocaleString()}</div>
+                <div className="text-caption">+{speedBonusTotal} Speed</div>
               </div>
             </div>
 
-            {/* Tab Navigation */}
-            <div style={{ display: 'flex', justifyContent: 'center', gap: 12 }}>
+            {/* Tab Switches */}
+            <div className="flex justify-center gap-3">
               <button
                 onClick={() => setActiveResultTab('summary')}
-                className="btn btn-sm"
-                style={{
-                  background: activeResultTab === 'summary' ? 'var(--accent-green)' : 'var(--bg-elevated)',
-                  color: activeResultTab === 'summary' ? '#fff' : 'var(--text-secondary)',
-                }}
+                className={`btn btn-sm ${activeResultTab === 'summary' ? 'btn-primary' : 'btn-secondary'}`}
               >
                 Points Breakdown
               </button>
               <button
                 onClick={() => setActiveResultTab('leaderboard')}
-                className="btn btn-sm"
-                style={{
-                  background: activeResultTab === 'leaderboard' ? 'var(--accent-green)' : 'var(--bg-elevated)',
-                  color: activeResultTab === 'leaderboard' ? '#fff' : 'var(--text-secondary)',
-                }}
+                className={`btn btn-sm ${activeResultTab === 'leaderboard' ? 'btn-primary' : 'btn-secondary'}`}
               >
                 <Trophy size={14} /> Live Leaderboard
               </button>
@@ -235,40 +206,40 @@ export function QuizInterface() {
 
           {/* Tab 1: Points Breakdown */}
           {activeResultTab === 'summary' && (
-            <div className="card animate-fade-in" style={{ padding: 24, marginBottom: 24 }}>
-              <h2 className="text-heading" style={{ color: 'var(--text-primary)', marginBottom: 16 }}>Swiftness & Score Mechanics</h2>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', padding: '12px 16px', background: 'var(--bg-elevated)', borderRadius: 10 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                    <CheckCircle size={18} color="var(--accent-green)" />
+            <div className="card p-6 mb-6">
+              <h2 className="text-heading mb-4">Score Mechanics Breakdown</h2>
+              <div className="flex flex-col gap-3">
+                <div className="flex justify-between items-center p-3.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)]">
+                  <div className="flex items-center gap-3">
+                    <CheckCircle2 size={18} color="var(--accent-green)" />
                     <div>
-                      <div className="text-body" style={{ fontWeight: 600, color: 'var(--text-primary)' }}>Base Accuracy Points</div>
-                      <div className="text-caption" style={{ color: 'var(--text-muted)' }}>{correctCount} correct questions × 100 pts</div>
+                      <div className="text-body font-semibold text-[var(--text-primary)]">Base Accuracy Points</div>
+                      <div className="text-caption">{correctCount} correct questions × 100 pts</div>
                     </div>
                   </div>
-                  <div className="text-body" style={{ fontWeight: 700, color: 'var(--accent-green)' }}>+{basePoints} XP</div>
+                  <div className="text-body font-bold text-[var(--accent-green)]">+{basePoints} XP</div>
                 </div>
 
-                <div style={{ display: 'flex', justifyContent: 'space-between', padding: '12px 16px', background: 'var(--bg-elevated)', borderRadius: 10 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <div className="flex justify-between items-center p-3.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)]">
+                  <div className="flex items-center gap-3">
                     <Zap size={18} color="var(--accent-blue)" />
                     <div>
-                      <div className="text-body" style={{ fontWeight: 600, color: 'var(--text-primary)' }}>Swiftness Speed Bonus</div>
-                      <div className="text-caption" style={{ color: 'var(--text-muted)' }}>Avg {avgSpeedSeconds}s/question ({speedBadge})</div>
+                      <div className="text-body font-semibold text-[var(--text-primary)]">Swiftness Speed Bonus</div>
+                      <div className="text-caption">Avg {avgSpeedSeconds}s/question ({speedBadge})</div>
                     </div>
                   </div>
-                  <div className="text-body" style={{ fontWeight: 700, color: 'var(--accent-blue)' }}>+{speedBonusTotal} XP</div>
+                  <div className="text-body font-bold text-[var(--accent-blue)]">+{speedBonusTotal} XP</div>
                 </div>
 
-                <div style={{ display: 'flex', justifyContent: 'space-between', padding: '12px 16px', background: 'var(--bg-elevated)', borderRadius: 10 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <div className="flex justify-between items-center p-3.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)]">
+                  <div className="flex items-center gap-3">
                     <Flame size={18} color="var(--accent-orange)" />
                     <div>
-                      <div className="text-body" style={{ fontWeight: 600, color: 'var(--text-primary)' }}>Streak Multiplier</div>
-                      <div className="text-caption" style={{ color: 'var(--text-muted)' }}>Max consecutive correct streak: {maxStreak}</div>
+                      <div className="text-body font-semibold text-[var(--text-primary)]">Streak Multiplier</div>
+                      <div className="text-caption">Max consecutive correct streak: {maxStreak}</div>
                     </div>
                   </div>
-                  <div className="text-body" style={{ fontWeight: 700, color: 'var(--accent-orange)' }}>+{streakBonusTotal} XP</div>
+                  <div className="text-body font-bold text-[var(--accent-orange)]">+{streakBonusTotal} XP</div>
                 </div>
               </div>
             </div>
@@ -276,22 +247,21 @@ export function QuizInterface() {
 
           {/* Tab 2: Live Leaderboard */}
           {activeResultTab === 'leaderboard' && (
-            <div className="card animate-fade-in" style={{ padding: 0, overflow: 'hidden', marginBottom: 24 }}>
-              <div style={{ padding: '16px 20px', borderBottom: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div className="card p-0 overflow-hidden mb-6">
+              <div className="p-4 border-b border-[var(--border)] flex justify-between items-center">
                 <div>
-                  <div className="text-heading" style={{ color: 'var(--text-primary)' }}>{assessmentLeaderboard.title}</div>
-                  <div className="text-caption" style={{ color: 'var(--text-muted)' }}>Cohort Top Speed & Accuracy Rankings</div>
+                  <h3 className="text-heading">{assessmentLeaderboard.title}</h3>
+                  <p className="text-caption">Cohort top speed & accuracy rankings</p>
                 </div>
                 <button
                   onClick={() => navigate('/student/leaderboard')}
                   className="btn btn-secondary btn-sm"
-                  style={{ display: 'flex', alignItems: 'center', gap: 6 }}
                 >
                   Full Arena <ArrowUpRight size={14} />
                 </button>
               </div>
 
-              <div style={{ overflowX: 'auto' }}>
+              <div className="overflow-x-auto">
                 <table className="data-table">
                   <thead>
                     <tr>
@@ -303,28 +273,22 @@ export function QuizInterface() {
                     </tr>
                   </thead>
                   <tbody>
-                    {assessmentLeaderboard.entries.slice(0, 6).map(e => (
+                    {assessmentLeaderboard.entries.slice(0, 5).map(e => (
                       <tr
                         key={e.studentId}
                         style={{
-                          background: e.isCurrentUser ? 'rgba(57,168,65,0.1)' : undefined,
+                          background: e.isCurrentUser ? 'rgba(57,168,65,0.08)' : undefined,
                           borderLeft: e.isCurrentUser ? '3px solid var(--accent-green)' : '3px solid transparent',
                         }}
                       >
+                        <td>{e.rank === 1 ? '🥇 #1' : e.rank === 2 ? '🥈 #2' : e.rank === 3 ? '🥉 #3' : `#${e.rank}`}</td>
                         <td>
-                          {e.rank === 1 ? '🥇 #1' : e.rank === 2 ? '🥈 #2' : e.rank === 3 ? '🥉 #3' : `#${e.rank}`}
-                        </td>
-                        <td>
-                          <div className="text-body" style={{ fontWeight: e.isCurrentUser ? 700 : 500, color: 'var(--text-primary)' }}>
-                            {e.name} {e.isCurrentUser && <span className="badge badge-green" style={{ fontSize: '0.65rem', marginLeft: 4 }}>YOU</span>}
+                          <div className="text-body font-medium text-[var(--text-primary)]">
+                            {e.name} {e.isCurrentUser && <span className="badge badge-green" style={{ fontSize: '0.625rem', marginLeft: 4 }}>YOU</span>}
                           </div>
                         </td>
-                        <td>
-                          <span className="text-body" style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{e.accuracy}%</span>
-                        </td>
-                        <td>
-                          <span className="badge badge-green" style={{ fontSize: '0.75rem' }}>{e.speedBadge} ({e.avgSpeedSeconds}s)</span>
-                        </td>
+                        <td><span className="text-body font-semibold">{e.accuracy}%</span></td>
+                        <td><span className="badge badge-green">{e.speedBadge} ({e.avgSpeedSeconds}s)</span></td>
                         <td style={{ textAlign: 'right', fontWeight: 700, color: 'var(--accent-green)' }}>
                           {e.totalScore.toLocaleString()} XP
                         </td>
@@ -336,8 +300,8 @@ export function QuizInterface() {
             </div>
           )}
 
-          {/* Action Buttons */}
-          <div style={{ display: 'flex', gap: 12, justifyContent: 'center' }}>
+          {/* Action Navigation */}
+          <div className="flex justify-center gap-3">
             <button className="btn btn-secondary" onClick={() => navigate('/student/assessments')}>
               Back to Assessments
             </button>
@@ -355,17 +319,17 @@ export function QuizInterface() {
     return (
       <div className="min-h-screen bg-[var(--bg-base)] flex flex-col p-4 md:p-8 animate-fade-in">
         <div style={{ maxWidth: 860, margin: '0 auto', width: '100%' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
+          <div className="flex justify-between items-center mb-5">
             <div>
-              <h1 className="text-heading" style={{ color: 'var(--text-primary)' }}>Answer Review & Speed Analysis</h1>
-              <p className="text-caption" style={{ color: 'var(--text-secondary)' }}>{assessment.title} · Overall Speed: {avgSpeedSeconds}s/question</p>
+              <h1 className="text-heading">Answer Review & Speed Analysis</h1>
+              <p className="text-caption">{assessment.title} · Overall Speed: {avgSpeedSeconds}s/question</p>
             </div>
             <button className="btn btn-primary btn-sm" onClick={() => setActiveResultTab('summary')}>
-              Back to Score Summary
+              Back to Summary
             </button>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+          <div className="flex flex-col gap-4">
             {assessment.questions.map((q, idx) => {
               const target = (q as any).correctIndex ?? (q as any).correct ?? 0;
               const selected = answers[q.id];
@@ -373,27 +337,25 @@ export function QuizInterface() {
               const timeTaken = questionTimes[q.id] || 2.5;
 
               return (
-                <div key={q.id} className="card" style={{ padding: 20, borderLeft: isCorrect ? '4px solid var(--accent-green)' : '4px solid var(--accent-red, #ef4444)' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-                    <span className="text-caption" style={{ fontWeight: 600, color: 'var(--text-muted)' }}>Question {idx + 1} of {assessment.questions.length}</span>
-                    <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                      <span className="badge" style={{ background: 'var(--bg-elevated)', color: 'var(--text-secondary)', fontSize: '0.75rem' }}>
-                        ⏱️ {timeTaken}s taken
-                      </span>
+                <div key={q.id} className="card p-5" style={{ borderLeft: isCorrect ? '4px solid var(--accent-green)' : '4px solid var(--accent-red)' }}>
+                  <div className="flex justify-between items-center mb-3">
+                    <span className="text-caption font-semibold">Question {idx + 1} of {assessment.questions.length}</span>
+                    <div className="flex gap-2 items-center">
+                      <span className="badge badge-grey">⏱️ {timeTaken}s</span>
                       <span className={isCorrect ? 'badge badge-green' : 'badge badge-red'}>
                         {isCorrect ? 'Correct (+100)' : 'Incorrect'}
                       </span>
                     </div>
                   </div>
 
-                  <h3 className="text-subhead" style={{ color: 'var(--text-primary)', marginBottom: 14 }}>{q.text}</h3>
+                  <h3 className="text-subhead text-[var(--text-primary)] mb-3">{q.text}</h3>
 
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 14 }}>
+                  <div className="flex flex-col gap-2 mb-3">
                     {q.options.map((opt, optIdx) => {
                       const isOptionTarget = target === optIdx;
                       const isOptionSelected = selected === optIdx;
 
-                      let optBg = 'var(--bg-base)';
+                      let optBg = 'var(--bg-elevated)';
                       let optBorder = 'var(--border)';
                       let optColor = 'var(--text-secondary)';
 
@@ -403,36 +365,27 @@ export function QuizInterface() {
                         optColor = 'var(--accent-green)';
                       } else if (isOptionSelected && !isCorrect) {
                         optBg = 'rgba(239,68,68,0.12)';
-                        optBorder = '#ef4444';
-                        optColor = '#ef4444';
+                        optBorder = 'var(--accent-red)';
+                        optColor = 'var(--accent-red)';
                       }
 
                       return (
                         <div
                           key={optIdx}
-                          style={{
-                            padding: '10px 14px',
-                            borderRadius: 8,
-                            background: optBg,
-                            border: `1px solid ${optBorder}`,
-                            color: optColor,
-                            display: 'flex',
-                            justifyContent: 'space-between',
-                            alignItems: 'center',
-                            fontSize: '0.875rem',
-                          }}
+                          className="p-3 rounded-lg border flex justify-between items-center text-sm"
+                          style={{ background: optBg, borderColor: optBorder, color: optColor }}
                         >
                           <span>{opt}</span>
-                          {isOptionTarget && <span style={{ fontWeight: 700, fontSize: '0.75rem' }}>✓ Correct Answer</span>}
-                          {isOptionSelected && !isCorrect && <span style={{ fontWeight: 700, fontSize: '0.75rem' }}>✕ Your Pick</span>}
+                          {isOptionTarget && <span className="text-xs font-bold">✓ Correct Answer</span>}
+                          {isOptionSelected && !isCorrect && <span className="text-xs font-bold">✕ Your Pick</span>}
                         </div>
                       );
                     })}
                   </div>
 
                   {q.explanation && (
-                    <div style={{ padding: '10px 14px', background: 'var(--bg-elevated)', borderRadius: 8, fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
-                      <strong style={{ color: 'var(--text-primary)' }}>Explanation: </strong> {q.explanation}
+                    <div className="p-3 rounded-lg bg-[var(--bg-elevated)] text-caption">
+                      <strong className="text-[var(--text-primary)]">Explanation: </strong> {q.explanation}
                     </div>
                   )}
                 </div>
@@ -449,29 +402,28 @@ export function QuizInterface() {
 
   return (
     <div className="min-h-screen bg-[var(--bg-base)] flex flex-col">
-      {/* Top Runner Bar */}
+      {/* Runner Bar */}
       <header className="bg-[var(--bg-surface)] border-b px-6 py-4 flex justify-between items-center" style={{ borderColor: 'var(--border)' }}>
         <div>
-          <div className="text-sm text-secondary mb-1">{(assessment as any).courseCode || (assessment as any).courseName || 'Assessment'}</div>
-          <h1 className="text-title" style={{ color: 'var(--text-primary)' }}>{assessment.title}</h1>
+          <div className="text-caption mb-0.5">{assessment.courseCode || 'Assessment'}</div>
+          <h1 className="text-heading" style={{ fontSize: '1.0625rem' }}>{assessment.title}</h1>
         </div>
 
-        {/* Live Swiftness Indicator & Countdown */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-          <div style={{
-            display: 'flex', alignItems: 'center', gap: 6,
-            padding: '6px 12px', borderRadius: 8,
-            background: currentQuestionElapsed < 3.0 ? 'rgba(57,168,65,0.15)' : 'var(--bg-elevated)',
-            border: currentQuestionElapsed < 3.0 ? '1px solid var(--accent-green)' : '1px solid var(--border)',
-          }}>
-            <Zap size={15} color={currentQuestionElapsed < 3.0 ? 'var(--accent-green)' : 'var(--text-muted)'} />
-            <span style={{ fontSize: '0.8125rem', color: currentQuestionElapsed < 3.0 ? 'var(--accent-green)' : 'var(--text-muted)', fontWeight: 600 }}>
-              {currentQuestionElapsed}s {currentQuestionElapsed < 3.0 ? '· ⚡ Swiftness Bonus' : ''}
-            </span>
+        <div className="flex items-center gap-4">
+          <div
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-caption font-semibold"
+            style={{
+              background: currentQuestionElapsed < 3.0 ? 'rgba(57,168,65,0.15)' : 'var(--bg-elevated)',
+              border: currentQuestionElapsed < 3.0 ? '1px solid var(--accent-green)' : '1px solid var(--border)',
+              color: currentQuestionElapsed < 3.0 ? 'var(--accent-green)' : 'var(--text-muted)',
+            }}
+          >
+            <Zap size={14} />
+            <span>{currentQuestionElapsed}s {currentQuestionElapsed < 3.0 ? '· ⚡ Swiftness Bonus' : ''}</span>
           </div>
 
-          <div className="flex items-center gap-2 font-mono text-xl" style={{ color: timeLeft < 60 ? '#ef4444' : 'var(--accent-green)' }}>
-            <Clock size={20} />
+          <div className="flex items-center gap-2 font-mono text-lg font-bold" style={{ color: timeLeft < 60 ? 'var(--accent-red)' : 'var(--accent-green)' }}>
+            <Clock size={18} />
             {formatTime(timeLeft)}
           </div>
         </div>
@@ -479,8 +431,8 @@ export function QuizInterface() {
 
       {/* Main Question Area */}
       <main className="flex-1 max-w-4xl w-full mx-auto p-6 flex flex-col">
-        {/* Number Dots */}
-        <div className="flex justify-center gap-2 mb-8 flex-wrap">
+        {/* Number Navigation Dots */}
+        <div className="flex justify-center gap-2 mb-6 flex-wrap">
           {assessment.questions.map((q, idx) => {
             const isAnswered = answers[q.id] !== undefined;
             const isCurrent = idx === currentQuestionIndex;
@@ -493,7 +445,7 @@ export function QuizInterface() {
               borderColor = 'var(--accent-green)';
               textColor = '#fff';
             } else if (isAnswered) {
-              bgColor = 'rgba(57,168,65,0.2)';
+              bgColor = 'rgba(57,168,65,0.15)';
               borderColor = 'var(--accent-green)';
               textColor = 'var(--accent-green)';
             }
@@ -502,7 +454,7 @@ export function QuizInterface() {
               <button
                 key={q.id}
                 onClick={() => setCurrentQuestionIndex(idx)}
-                className="w-10 h-10 rounded-full flex items-center justify-center text-sm font-medium transition-all"
+                className="w-9 h-9 rounded-full flex items-center justify-center text-xs font-semibold transition-all"
                 style={{ backgroundColor: bgColor, border: `2px solid ${borderColor}`, color: textColor }}
               >
                 {idx + 1}
@@ -511,70 +463,71 @@ export function QuizInterface() {
           })}
         </div>
 
-        {/* Question Card */}
-        <div className="card p-8 flex-1 flex flex-col">
-          <div className="flex justify-between items-center mb-4">
-            <span className="text-secondary font-medium">Question {currentQuestionIndex + 1} of {assessment.questions.length}</span>
-            <span className="badge badge-blue">100 Base XP + Speed Bonus</span>
-          </div>
+        {/* Question Surface */}
+        <div className="card p-8 flex-1 flex flex-col justify-between">
+          <div>
+            <div className="flex justify-between items-center mb-3">
+              <span className="text-caption font-semibold">Question {currentQuestionIndex + 1} of {assessment.questions.length}</span>
+              <span className="badge badge-blue">100 Base XP + Speed Bonus</span>
+            </div>
 
-          <h2 className="text-heading mb-8" style={{ color: 'var(--text-primary)', fontSize: '1.25rem' }}>
-            {currentQuestion.text}
-          </h2>
-          
-          {/* Options */}
-          <div className="space-y-4 flex-1">
-            {currentQuestion.options.map((opt, idx) => {
-              const isSelected = answers[currentQuestion.id] === idx;
+            <h2 className="text-heading mb-6" style={{ fontSize: '1.25rem', lineHeight: 1.4 }}>
+              {currentQuestion.text}
+            </h2>
 
-              return (
-                <div 
-                  key={idx} 
-                  className="p-4 rounded-xl border cursor-pointer transition-all flex items-center gap-4"
-                  style={{
-                    backgroundColor: isSelected ? 'rgba(57,168,65,0.1)' : 'var(--bg-base)',
-                    borderColor: isSelected ? 'var(--accent-green)' : 'var(--border)',
-                    boxShadow: isSelected ? '0 0 16px rgba(57,168,65,0.15)' : 'none',
-                  }}
-                  onClick={() => handleOptionSelect(idx)}
-                >
+            {/* Options */}
+            <div className="space-y-3">
+              {currentQuestion.options.map((opt, idx) => {
+                const isSelected = answers[currentQuestion.id] === idx;
+
+                return (
                   <div 
-                    className="w-6 h-6 rounded-full border flex items-center justify-center flex-shrink-0"
+                    key={idx} 
+                    className="p-4 rounded-xl border cursor-pointer transition-all flex items-center gap-3.5"
                     style={{
-                      borderColor: isSelected ? 'var(--accent-green)' : 'var(--text-muted)',
-                      background: isSelected ? 'var(--accent-green)' : 'transparent',
+                      backgroundColor: isSelected ? 'rgba(57,168,65,0.1)' : 'var(--bg-elevated)',
+                      borderColor: isSelected ? 'var(--accent-green)' : 'var(--border-light)',
                     }}
+                    onClick={() => handleOptionSelect(idx)}
                   >
-                    {isSelected && <div className="w-2.5 h-2.5 rounded-full bg-black" />}
+                    <div 
+                      className="w-5 h-5 rounded-full border flex items-center justify-center flex-shrink-0"
+                      style={{
+                        borderColor: isSelected ? 'var(--accent-green)' : 'var(--text-muted)',
+                        background: isSelected ? 'var(--accent-green)' : 'transparent',
+                      }}
+                    >
+                      {isSelected && <div className="w-2 h-2 rounded-full bg-black" />}
+                    </div>
+                    <span className="text-body" style={{ color: isSelected ? 'var(--text-primary)' : 'var(--text-secondary)', fontWeight: isSelected ? 600 : 400 }}>
+                      {opt}
+                    </span>
                   </div>
-                  <span className="text-body" style={{ color: isSelected ? 'var(--text-primary)' : 'var(--text-secondary)', fontWeight: isSelected ? 600 : 400 }}>
-                    {opt}
-                  </span>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
 
-          {/* Bottom Navigation */}
-          <div className="flex justify-between items-center mt-8 pt-6 border-t" style={{ borderColor: 'var(--border)' }}>
+          {/* Bottom Nav */}
+          <div className="flex justify-between items-center mt-8 pt-5 border-t border-[var(--border)]">
             <button 
-              className="btn btn-secondary flex items-center gap-2"
+              className="btn btn-secondary btn-sm"
               disabled={currentQuestionIndex === 0}
               onClick={() => setCurrentQuestionIndex(prev => prev - 1)}
             >
-              <ArrowLeft size={18} /> Previous
+              <ArrowLeft size={16} /> Previous
             </button>
             
             {currentQuestionIndex === assessment.questions.length - 1 ? (
-              <button className="btn btn-primary flex items-center gap-2" onClick={handleSubmit}>
-                <Check size={18} /> Submit & View Rank
+              <button className="btn btn-primary btn-sm" onClick={handleSubmit}>
+                <Check size={16} /> Submit Assessment
               </button>
             ) : (
               <button 
-                className="btn btn-primary flex items-center gap-2"
+                className="btn btn-primary btn-sm"
                 onClick={() => setCurrentQuestionIndex(prev => prev + 1)}
               >
-                Next <ArrowRight size={18} />
+                Next <ArrowRight size={16} />
               </button>
             )}
           </div>
@@ -583,5 +536,3 @@ export function QuizInterface() {
     </div>
   );
 }
-
-export default QuizInterface;

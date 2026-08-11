@@ -14,7 +14,7 @@ import ForgotPasswordPageDefault from './pages/auth/ForgotPasswordPage';
 import StudentDashboardDefault from './pages/student/Dashboard';
 import StudentCoursesDefault from './pages/student/Courses';
 import CourseDetailDefault from './pages/student/CourseDetail';
-import { LearningInterface } from './pages/student/LearningInterface';
+import LearningInterfaceDefault, { LearningInterface } from './pages/student/LearningInterface';
 import StudentAssignmentsDefault from './pages/student/Assignments';
 import StudentAssessmentsDefault from './pages/student/Assessments';
 import QuizInterfaceDefault from './pages/student/QuizInterface';
@@ -30,9 +30,9 @@ import AdminDashboardDefault from './pages/admin/Dashboard';
 import AdminStudentsDefault from './pages/admin/Students';
 import AdminCoursesDefault from './pages/admin/Courses';
 import AdminCourseContentDefault from './pages/admin/CourseContent';
-import { AdminAssignments } from './pages/admin/Assignments';
-import { AdminAssessments } from './pages/admin/Assessments';
-import { AdminAnalytics } from './pages/admin/Analytics';
+import AdminAssignmentsDefault from './pages/admin/Assignments';
+import AdminAssessmentsDefault from './pages/admin/Assessments';
+import AdminAnalyticsDefault from './pages/admin/Analytics';
 import AdminReportsDefault from './pages/admin/Reports';
 import AdminNotificationsDefault from './pages/admin/Notifications';
 import AdminSettingsDefault from './pages/admin/Settings';
@@ -71,7 +71,7 @@ export const router = createBrowserRouter([
         ],
       },
       // Standalone (no shell)
-      { path: '/student/learning/:lessonId', element: <LearningInterface /> },
+      { path: '/student/learning/:lessonId', element: <LearningInterfaceDefault /> },
       { path: '/student/assessments/:id/quiz', element: <QuizInterfaceDefault /> },
     ],
   },
@@ -87,9 +87,9 @@ export const router = createBrowserRouter([
           { path: '/admin/students',     element: <AdminStudentsDefault /> },
           { path: '/admin/courses',      element: <AdminCoursesDefault /> },
           { path: '/admin/courses/:id',  element: <AdminCourseContentDefault /> },
-          { path: '/admin/assignments',  element: <AdminAssignments /> },
-          { path: '/admin/assessments',  element: <AdminAssessments /> },
-          { path: '/admin/analytics',    element: <AdminAnalytics /> },
+          { path: '/admin/assignments',  element: <AdminAssignmentsDefault /> },
+          { path: '/admin/assessments',  element: <AdminAssessmentsDefault /> },
+          { path: '/admin/analytics',    element: <AdminAnalyticsDefault /> },
           { path: '/admin/reports',      element: <AdminReportsDefault /> },
           { path: '/admin/notifications',element: <AdminNotificationsDefault /> },
           { path: '/admin/settings',     element: <AdminSettingsDefault /> },
@@ -101,4 +101,3 @@ export const router = createBrowserRouter([
   // 404 Catch-all
   { path: '*',  element: <NotFoundPage /> },
 ]);
-

@@ -11,7 +11,7 @@ export interface MockUser {
   studentId?: string;
   semester?: number;
   phone?: string;
-  joinDate: string;
+  joinDate?: string;
   department?: string;
 }
 

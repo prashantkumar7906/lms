@@ -1,145 +1,205 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Plus, Search, MoreVertical, Edit, FolderOpen, Archive, X } from 'lucide-react';
+import { Plus, Search, BookOpen, Users, Clock, Edit, MoreVertical, X, Check } from 'lucide-react';
 import { COURSES } from '../../data/mockCourses';
 
 export default function AdminCourses() {
-  const [search, setSearch] = useState('');
-  const [showCreateModal, setShowCreateModal] = useState(false);
   const navigate = useNavigate();
+  const [searchTerm, setSearchTerm] = useState('');
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [newCourse, setNewCourse] = useState({
+    title: '',
+    code: '',
+    category: 'Programming',
+    instructor: 'Dr. Angela Yu',
+    description: '',
+  });
 
-  const filteredCourses = COURSES.filter(c => c.title.toLowerCase().includes(search.toLowerCase()) || c.code.toLowerCase().includes(search.toLowerCase()));
+  const filteredCourses = COURSES.filter(course => 
+    course.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    course.code.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
+  const handleCreate = (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsCreateModalOpen(false);
+  };
 
   return (
-    <div className="animate-fade-in p-6 max-w-7xl mx-auto space-y-6">
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+    <div className="animate-fade-in flex flex-col gap-6 w-full max-w-7xl mx-auto pb-10">
+      {/* ── Page Header ────────────────────────────────────────────── */}
+      <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-display mb-1">Course Management</h1>
-          <p className="text-secondary">Create and manage your educational content.</p>
+          <div className="flex items-center gap-3">
+            <h1 className="text-display" style={{ color: 'var(--text-primary)' }}>Course Management</h1>
+            <span className="badge badge-green">{COURSES.length} Courses</span>
+          </div>
+          <p className="text-subhead" style={{ marginTop: 2 }}>Create curriculums, organize modules, and monitor course enrollments.</p>
         </div>
-        <button className="btn btn-primary flex items-center gap-2" onClick={() => setShowCreateModal(true)}>
-          <Plus size={18} /> Create Course
+        <button 
+          onClick={() => setIsCreateModalOpen(true)}
+          className="btn btn-primary btn-sm flex items-center gap-2"
+        >
+          <Plus size={16} /> Create Course
         </button>
-      </div>
+      </header>
 
-      <div className="card p-4 flex items-center">
-        <div className="relative flex-1 w-full max-w-md">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-secondary" size={18} />
-          <input
-            type="text"
-            className="input-field w-full pl-10"
-            placeholder="Search courses by name or code..."
-            value={search}
-            onChange={e => setSearch(e.target.value)}
+      {/* ── Search Bar ─────────────────────────────────────────────── */}
+      <section className="card p-4">
+        <div className="relative w-full sm:w-80">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--text-muted)]" />
+          <input 
+            type="text" 
+            placeholder="Search courses by title or code..." 
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="input-field w-full pl-9 text-xs"
           />
         </div>
-      </div>
+      </section>
 
-      <div className="card overflow-hidden">
+      {/* ── Courses Table ──────────────────────────────────────────── */}
+      <section className="card p-0 overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="data-table w-full text-left border-collapse min-w-[800px]">
+          <table className="data-table">
             <thead>
-              <tr className="border-b bg-[var(--bg-elevated)] text-secondary text-sm" style={{ borderColor: 'var(--border)' }}>
-                <th className="p-4 font-medium rounded-tl-xl">Course</th>
-                <th className="p-4 font-medium">Code</th>
-                <th className="p-4 font-medium">Students</th>
-                <th className="p-4 font-medium">Avg Progress</th>
-                <th className="p-4 font-medium">Status</th>
-                <th className="p-4 font-medium text-right rounded-tr-xl">Actions</th>
+              <tr>
+                <th>Course</th>
+                <th>Code</th>
+                <th>Category</th>
+                <th>Instructor</th>
+                <th>Lessons</th>
+                <th>Avg Progress</th>
+                <th style={{ textAlign: 'right' }}>Actions</th>
               </tr>
             </thead>
             <tbody>
-              {filteredCourses.map((course) => (
-                <tr key={course.id} className="border-b hover:bg-[var(--bg-hover)] transition-colors" style={{ borderColor: 'var(--border)' }}>
-                  <td className="p-4">
+              {filteredCourses.map(course => (
+                <tr key={course.id}>
+                  <td>
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-lg flex items-center justify-center text-lg bg-[var(--bg-elevated)]">
-                        {course.icon || '📚'}
-                      </div>
-                      <div className="font-medium text-primary">{course.title}</div>
-                    </div>
-                  </td>
-                  <td className="p-4 text-sm font-mono text-secondary">{course.code}</td>
-                  <td className="p-4 text-sm">{Math.floor(Math.random() * 200) + 20}</td>
-                  <td className="p-4">
-                    <div className="flex items-center gap-2">
-                      <div className="w-20 h-1.5 rounded-full overflow-hidden" style={{ backgroundColor: 'var(--bg-elevated)' }}>
-                        <div className="h-full rounded-full" style={{ width: `${course.progress || Math.floor(Math.random() * 60 + 20)}%`, backgroundColor: 'var(--accent-blue)' }} />
-                      </div>
-                    </div>
-                  </td>
-                  <td className="p-4">
-                    <span className="badge badge-green">Published</span>
-                  </td>
-                  <td className="p-4 text-right">
-                    <div className="flex items-center justify-end gap-2">
-                      <button 
-                        className="btn btn-ghost btn-sm flex items-center gap-1 text-xs"
-                        onClick={() => navigate(`/admin/courses/${course.id}`)}
+                      <div
+                        style={{
+                          width: 34,
+                          height: 34,
+                          borderRadius: 8,
+                          background: 'var(--bg-elevated)',
+                          border: '1px solid var(--border)',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          fontSize: '1rem',
+                        }}
                       >
-                        <FolderOpen size={14} /> Content
-                      </button>
-                      <button className="p-1.5 text-secondary hover:text-primary transition-colors rounded hover:bg-[var(--bg-elevated)]">
-                        <MoreVertical size={16} />
-                      </button>
+                        {course.icon || '📘'}
+                      </div>
+                      <div>
+                        <div className="text-body font-semibold text-[var(--text-primary)]">{course.title}</div>
+                        <div className="text-caption text-[var(--text-muted)]">{course.totalHours} Total Hours</div>
+                      </div>
                     </div>
+                  </td>
+                  <td className="text-caption font-mono" style={{ color: 'var(--text-secondary)' }}>{course.code}</td>
+                  <td>
+                    <span className="badge badge-grey">{course.category}</span>
+                  </td>
+                  <td className="text-caption" style={{ color: 'var(--text-primary)', fontWeight: 500 }}>{course.instructor}</td>
+                  <td className="text-caption">{course.totalLessons} Lessons</td>
+                  <td>
+                    <div className="flex items-center gap-2" style={{ maxWidth: 120 }}>
+                      <div className="progress-track" style={{ height: 5 }}>
+                        <div className="progress-fill" style={{ width: `${course.progress}%` }} />
+                      </div>
+                      <span className="text-caption font-semibold">{course.progress}%</span>
+                    </div>
+                  </td>
+                  <td style={{ textAlign: 'right' }}>
+                    <button 
+                      onClick={() => navigate(`/admin/courses/${course.id}`)}
+                      className="btn btn-secondary btn-sm"
+                      style={{ fontSize: '0.75rem', padding: '4px 10px' }}
+                    >
+                      <Edit size={13} /> Edit Syllabus
+                    </button>
                   </td>
                 </tr>
               ))}
-              {filteredCourses.length === 0 && (
-                <tr>
-                  <td colSpan={6} className="p-8 text-center text-secondary">
-                    No courses found.
-                  </td>
-                </tr>
-              )}
             </tbody>
           </table>
         </div>
-      </div>
+      </section>
 
-      {showCreateModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fade-in">
-          <div className="card w-full max-w-lg bg-[var(--bg-surface)]">
-            <div className="flex justify-between items-center p-6 border-b" style={{ borderColor: 'var(--border)' }}>
-              <h2 className="text-heading">Create New Course</h2>
-              <button onClick={() => setShowCreateModal(false)} className="p-2 hover:bg-[var(--bg-elevated)] rounded-full transition-colors">
-                <X size={20} style={{ color: 'var(--text-secondary)' }} />
+      {/* ── Create Course Modal ─────────────────────────────────────── */}
+      {isCreateModalOpen && (
+        <div className="modal-overlay" onClick={() => setIsCreateModalOpen(false)}>
+          <div className="modal-box p-6" onClick={e => e.stopPropagation()}>
+            <div className="flex justify-between items-start border-b border-[var(--border)] pb-4 mb-5">
+              <h2 className="text-title" style={{ fontSize: '1.25rem' }}>Create New Course</h2>
+              <button onClick={() => setIsCreateModalOpen(false)} className="btn btn-ghost btn-sm" style={{ padding: 4 }}>
+                <X size={18} />
               </button>
             </div>
-            <div className="p-6 space-y-4">
-              <div>
-                <label className="block text-sm font-medium mb-1.5 text-secondary">Course Title</label>
-                <input type="text" className="input-field w-full" placeholder="e.g. Advanced Machine Learning" />
+
+            <form onSubmit={handleCreate} className="flex flex-col gap-4">
+              <div className="flex flex-col gap-1.5">
+                <label className="text-label" style={{ color: 'var(--text-secondary)' }}>Course Title</label>
+                <input 
+                  type="text" 
+                  placeholder="e.g. Advanced Microservices Architecture" 
+                  value={newCourse.title}
+                  onChange={e => setNewCourse({ ...newCourse, title: e.target.value })}
+                  className="input-field"
+                  required
+                />
               </div>
+
               <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium mb-1.5 text-secondary">Course Code</label>
-                  <input type="text" className="input-field w-full" placeholder="e.g. CS-401" />
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-label" style={{ color: 'var(--text-secondary)' }}>Course Code</label>
+                  <input 
+                    type="text" 
+                    placeholder="e.g. CS-401" 
+                    value={newCourse.code}
+                    onChange={e => setNewCourse({ ...newCourse, code: e.target.value })}
+                    className="input-field font-mono"
+                    required
+                  />
                 </div>
-                <div>
-                  <label className="block text-sm font-medium mb-1.5 text-secondary">Category</label>
-                  <select className="input-field w-full bg-[var(--bg-base)]">
-                    <option>Computer Science</option>
-                    <option>Mathematics</option>
-                    <option>Business</option>
-                    <option>Design</option>
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-label" style={{ color: 'var(--text-secondary)' }}>Category</label>
+                  <select 
+                    value={newCourse.category}
+                    onChange={e => setNewCourse({ ...newCourse, category: e.target.value })}
+                    className="input-field"
+                  >
+                    <option value="Programming">Programming</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Databases">Databases</option>
+                    <option value="Web">Web Development</option>
                   </select>
                 </div>
               </div>
-              <div>
-                <label className="block text-sm font-medium mb-1.5 text-secondary">Instructor</label>
-                <input type="text" className="input-field w-full" placeholder="Instructor Name" />
+
+              <div className="flex flex-col gap-1.5">
+                <label className="text-label" style={{ color: 'var(--text-secondary)' }}>Course Description</label>
+                <textarea 
+                  rows={3}
+                  placeholder="Comprehensive syllabus overview..." 
+                  value={newCourse.description}
+                  onChange={e => setNewCourse({ ...newCourse, description: e.target.value })}
+                  className="input-field resize-none"
+                />
               </div>
-              <div>
-                <label className="block text-sm font-medium mb-1.5 text-secondary">Description</label>
-                <textarea className="input-field w-full h-24 resize-none" placeholder="Brief course description..."></textarea>
+
+              <div className="flex justify-end gap-3 pt-4 border-t border-[var(--border)] mt-2">
+                <button type="button" onClick={() => setIsCreateModalOpen(false)} className="btn btn-ghost">
+                  Cancel
+                </button>
+                <button type="submit" className="btn btn-primary">
+                  Create Course
+                </button>
               </div>
-            </div>
-            <div className="p-6 border-t flex justify-end gap-3 bg-[var(--bg-elevated)] rounded-b-xl" style={{ borderColor: 'var(--border)' }}>
-              <button onClick={() => setShowCreateModal(false)} className="btn btn-ghost">Cancel</button>
-              <button onClick={() => setShowCreateModal(false)} className="btn btn-primary">Create Course</button>
-            </div>
+            </form>
           </div>
         </div>
       )}

@@ -6,33 +6,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
     <meta name="theme-color" content="#050912" />
     
+    <!-- Early Anti-Theme-Flash Script -->
+    <script>
+      (function() {
+        try {
+          var saved = localStorage.getItem('nexora_theme');
+          var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
+
     <!-- Primary Meta Tags -->
-    <title>EduFlow LMS — Your Complete Learning Ecosystem for Modern Education</title>
-    <meta name="title" content="EduFlow LMS — Your Complete Learning Ecosystem for Modern Education" />
-    <meta name="description" content="EduFlow LMS is a next-generation learning platform with interactive courses, real-time AI grading, 15-minute mentor response SLA, accredited certificates, and enterprise LMS tools." />
+    <title>NEXORA LMS — Next-Generation Learning & Institutional Telemetry</title>
+    <meta name="title" content="NEXORA LMS — Next-Generation Learning & Institutional Telemetry" />
+    <meta name="description" content="NEXORA LMS is an enterprise-grade learning platform engineered for active mastery, cohort swiftness, and deep educational analytics." />
     <meta name="keywords" content="LMS, learning management system, online courses, AI grading, education platform, interactive learning, certifications, university LMS" />
-    <meta name="author" content="EduFlow Global Education Technologies" />
+    <meta name="author" content="Nexora Global Education Technologies" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://lms.prashantkumar7906.workers.dev/" />
 
     <!-- Open Graph / Facebook / LinkedIn -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://lms.prashantkumar7906.workers.dev/" />
-    <meta property="og:title" content="EduFlow LMS — Complete Modern Learning Ecosystem" />
+    <meta property="og:title" content="NEXORA LMS — Complete Modern Learning Ecosystem" />
     <meta property="og:description" content="Transform student learning with next-gen interactive courses, live mentor feedback, accredited certificates, and 94% completion rates." />
     <meta property="og:image" content="https://lms.prashantkumar7906.workers.dev/og-image.svg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="EduFlow LMS Platform Preview Banner" />
-    <meta property="og:site_name" content="EduFlow LMS" />
+    <meta property="og:image:alt" content="NEXORA LMS Platform Preview Banner" />
+    <meta property="og:site_name" content="NEXORA LMS" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://lms.prashantkumar7906.workers.dev/" />
-    <meta name="twitter:title" content="EduFlow LMS — Next-Gen Learning Ecosystem" />
+    <meta name="twitter:title" content="NEXORA LMS — Next-Gen Learning Ecosystem" />
     <meta name="twitter:description" content="Interactive courses, AI-assisted grading, and guaranteed 15-minute mentor response SLA for students and universities." />
     <meta name="twitter:image" content="https://lms.prashantkumar7906.workers.dev/og-image.svg" />
-    <meta name="twitter:image:alt" content="EduFlow LMS Platform Preview" />
+    <meta name="twitter:image:alt" content="NEXORA LMS Platform Preview" />
 
     <!-- Local & Educational Organization Structured Data (JSON-LD) -->
     <script type="application/ld+json">
@@ -42,7 +53,7 @@
         {
           "@type": "EducationalOrganization",
           "@id": "https://lms.prashantkumar7906.workers.dev/#organization",
-          "name": "EduFlow LMS Global Education",
+          "name": "NEXORA LMS Global Education",
           "url": "https://lms.prashantkumar7906.workers.dev",
           "logo": "https://lms.prashantkumar7906.workers.dev/og-image.svg",
           "description": "Enterprise-grade learning management platform powering universities, bootcamps, and global organizations.",
@@ -60,7 +71,7 @@
             "longitude": "-122.4014"
           },
           "telephone": "+1-800-555-0199",
-          "email": "admissions@eduflow-lms.com",
+          "email": "support@nexora.edu",
           "openingHoursSpecification": [
             {
               "@type": "OpeningHoursSpecification",
@@ -76,15 +87,15 @@
             }
           ],
           "sameAs": [
-            "https://twitter.com/eduflowlms",
-            "https://linkedin.com/company/eduflow-lms",
-            "https://github.com/eduflow-lms"
+            "https://twitter.com/nexoralms",
+            "https://linkedin.com/company/nexora-lms",
+            "https://github.com/nexora-lms"
           ]
         },
         {
           "@type": "SoftwareApplication",
-          "@id": "https://eduflow-lms.com/#software",
-          "name": "EduFlow LMS Platform",
+          "@id": "https://nexora.edu/#software",
+          "name": "NEXORA LMS Platform",
           "applicationCategory": "EducationalApplication",
           "operatingSystem": "Web, iOS, Android",
           "offers": {

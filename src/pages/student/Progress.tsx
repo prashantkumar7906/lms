@@ -1,165 +1,216 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
-import { BookOpen, CheckCircle, Clock, Award, TrendingUp } from 'lucide-react';
-import { PERFORMANCE_OVER_TIME, SUBJECT_PERFORMANCE } from '../../data/mockData';
+import { BookOpen, CheckCircle2, Clock, Award, TrendingUp, Sparkles } from 'lucide-react';
+import { useTheme } from '../../context/ThemeContext';
+import { getChartTheme } from '../../theme/tokens';
+import { progressApi, type DynamicProgressData } from '../../api/progress';
+import { PERFORMANCE_OVER_TIME } from '../../data/mockData';
 
-// Mock detailed progress data
-const COURSE_PROGRESS = [
-  { id: 'c1', title: 'Python Programming Masterclass', progress: 72, lastActive: '2 days ago' },
-  { id: 'c2', title: 'Data Structures & Algorithms', progress: 45, lastActive: '1 week ago' },
-  { id: 'c3', title: 'Web Development Bootcamp', progress: 90, lastActive: 'Yesterday' },
-  { id: 'c4', title: 'Database Design and SQL', progress: 15, lastActive: '3 weeks ago' },
-];
+export default function StudentProgress() {
+  const { theme } = useTheme();
+  const [progressData, setProgressData] = useState<DynamicProgressData | null>(null);
+  const chartTheme = getChartTheme(theme);
 
-export default function Progress() {
+  useEffect(() => {
+    let isMounted = true;
+    progressApi.getStudentProgress()
+      .then((data) => {
+        if (isMounted && data) setProgressData(data);
+      })
+      .catch(() => {});
+    return () => { isMounted = false; };
+  }, []);
+
+  const overallProgress = progressData?.overallProgress ?? 72;
+  const completedLessons = progressData?.completedLessonsCount ?? 18;
+  const totalLearningHours = progressData?.totalLearningHours ?? 42;
+  const courseBreakdown = progressData?.courseBreakdown ?? [
+    { courseId: 'CRS_01', courseTitle: 'Python Programming Masterclass', courseCode: 'MCA301', progressPercentage: 72, completedLessons: 18, totalLessons: 25, status: 'ACTIVE' as const },
+    { courseId: 'CRS_02', courseTitle: 'Data Structures & Algorithms', courseCode: 'MCA302', progressPercentage: 70, completedLessons: 20, totalLessons: 28, status: 'ACTIVE' as const },
+    { courseId: 'CRS_03', courseTitle: 'Object-Oriented Programming', courseCode: 'MCA303', progressPercentage: 75, completedLessons: 15, totalLessons: 20, status: 'ACTIVE' as const },
+    { courseId: 'CRS_04', courseTitle: 'Database Management Systems', courseCode: 'MCA304', progressPercentage: 73, completedLessons: 16, totalLessons: 22, status: 'ACTIVE' as const },
+    { courseId: 'CRS_05', courseTitle: 'Computer Networks & Protocols', courseCode: 'MCA306', progressPercentage: 100, completedLessons: 18, totalLessons: 18, status: 'COMPLETED' as const },
+    { courseId: 'CRS_06', courseTitle: 'Full-Stack Web Development', courseCode: 'MCA308', progressPercentage: 33, completedLessons: 8, totalLessons: 24, status: 'ACTIVE' as const },
+  ];
+
+  const subjectProficiency = progressData?.subjectProficiency ?? [
+    { subject: 'Python Fundamentals', score: 91, course: 'Python Programming' },
+    { subject: 'Functions & Scope', score: 88, course: 'Python Programming' },
+    { subject: 'Object-Oriented Design', score: 76, course: 'OOP' },
+    { subject: 'Binary Trees & Graphs', score: 76, course: 'Data Structures' },
+    { subject: 'SQL & Normalization', score: 79, course: 'DBMS' },
+  ];
+
   return (
     <div className="animate-fade-in flex flex-col gap-6 w-full max-w-7xl mx-auto pb-10">
-      <header className="flex flex-col gap-1">
-        <h1 className="text-display font-semibold text-[var(--text-primary)]">My Progress</h1>
-        <p className="text-subhead text-[var(--text-secondary)]">Track your learning journey and performance analytics.</p>
+      {/* ── Header ─────────────────────────────────────────────────── */}
+      <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-display" style={{ color: 'var(--text-primary)' }}>Academic Progress & Telemetry</h1>
+          <p className="text-subhead" style={{ marginTop: 2 }}>Track your curriculum completion, competencies, and learning velocity.</p>
+        </div>
       </header>
 
-      {/* Top Summary */}
-      <section className="grid grid-cols-1 md:grid-cols-3 gap-6 delay-100">
-        <div className="card-elevated flex flex-col items-center justify-center p-8 md:col-span-1">
-          <div className="relative w-40 h-40 flex items-center justify-center">
-            {/* Simple CSS circular progress */}
+      {/* ── Summary Grid (Circular Progress + 4 Stats) ─────────────── */}
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* Circular Progress Card */}
+        <div className="card p-6 flex flex-col items-center justify-center text-center">
+          <div className="relative w-36 h-36 flex items-center justify-center mb-3">
             <svg className="w-full h-full -rotate-90" viewBox="0 0 100 100">
-              <circle cx="50" cy="50" r="45" fill="none" stroke="var(--bg-elevated)" strokeWidth="8" />
-              <circle cx="50" cy="50" r="45" fill="none" stroke="var(--accent-green)" strokeWidth="8" strokeDasharray={`${72 * 2.83} 283`} strokeLinecap="round" />
+              <circle cx="50" cy="50" r="42" fill="none" stroke="var(--bg-elevated)" strokeWidth="8" />
+              <circle
+                cx="50"
+                cy="50"
+                r="42"
+                fill="none"
+                stroke="var(--accent-green)"
+                strokeWidth="8"
+                strokeDasharray={`${overallProgress * 2.64} 264`}
+                strokeLinecap="round"
+              />
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="text-4xl font-bold text-[var(--text-primary)]">72%</span>
-              <span className="text-xs text-[var(--text-secondary)] uppercase tracking-wide font-medium mt-1">Overall</span>
+              <span style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--text-primary)', lineHeight: 1 }}>{overallProgress}%</span>
+              <span className="text-caption" style={{ color: 'var(--text-muted)', marginTop: 2 }}>OVERALL</span>
             </div>
           </div>
+          <div className="text-heading" style={{ fontSize: '1rem' }}>Semester Completion</div>
+          <p className="text-caption" style={{ color: 'var(--accent-green)', fontWeight: 500 }}>Ahead of 84% of cohort</p>
         </div>
 
+        {/* 4 Quick Stat Cards */}
         <div className="md:col-span-2 grid grid-cols-2 gap-4">
-          <div className="card flex flex-col gap-3 justify-center">
+          <div className="kpi-card">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 bg-[var(--accent-blue)]/10 rounded-lg text-[var(--accent-blue)]">
-                <BookOpen className="w-6 h-6" />
+              <div className="kpi-icon-container">
+                <BookOpen size={18} color="var(--accent-blue)" />
               </div>
               <div>
-                <h3 className="text-heading font-semibold">122</h3>
-                <p className="text-caption text-[var(--text-secondary)]">Lessons Completed</p>
+                <div className="text-display" style={{ fontSize: '1.5rem', lineHeight: 1.1 }}>{completedLessons}</div>
+                <div className="text-caption">Lessons Completed</div>
               </div>
             </div>
           </div>
-          <div className="card flex flex-col gap-3 justify-center">
+          <div className="kpi-card">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 bg-[var(--accent-purple)]/10 rounded-lg text-[var(--accent-purple)]">
-                <CheckCircle className="w-6 h-6" />
+              <div className="kpi-icon-container">
+                <CheckCircle2 size={18} color="var(--accent-green)" />
               </div>
               <div>
-                <h3 className="text-heading font-semibold">4</h3>
-                <p className="text-caption text-[var(--text-secondary)]">Assignments Done</p>
+                <div className="text-display" style={{ fontSize: '1.5rem', lineHeight: 1.1 }}>92%</div>
+                <div className="text-caption">Avg Assessment Score</div>
               </div>
             </div>
           </div>
-          <div className="card flex flex-col gap-3 justify-center">
+          <div className="kpi-card">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 bg-[var(--accent-orange)]/10 rounded-lg text-[var(--accent-orange)]">
-                <Award className="w-6 h-6" />
+              <div className="kpi-icon-container">
+                <Clock size={18} color="var(--accent-purple)" />
               </div>
               <div>
-                <h3 className="text-heading font-semibold">4</h3>
-                <p className="text-caption text-[var(--text-secondary)]">Assessments Passed</p>
+                <div className="text-display" style={{ fontSize: '1.5rem', lineHeight: 1.1 }}>{totalLearningHours}h</div>
+                <div className="text-caption">Total Study Hours</div>
               </div>
             </div>
           </div>
-          <div className="card flex flex-col gap-3 justify-center">
+          <div className="kpi-card">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 bg-[var(--accent-green)]/10 rounded-lg text-[var(--accent-green)]">
-                <Clock className="w-6 h-6" />
+              <div className="kpi-icon-container">
+                <Award size={18} color="var(--accent-orange)" />
               </div>
               <div>
-                <h3 className="text-heading font-semibold">42h</h3>
-                <p className="text-caption text-[var(--text-secondary)]">Total Learning Time</p>
+                <div className="text-display" style={{ fontSize: '1.5rem', lineHeight: 1.1 }}>1 / 6</div>
+                <div className="text-caption">Certificates Earned</div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 delay-150">
-        {/* Course Completion Section */}
-        <section className="card flex flex-col gap-5">
-          <div className="flex justify-between items-center">
-            <h2 className="text-title font-semibold">Course Progress</h2>
-            <button className="text-sm text-[var(--accent-blue)] hover:underline">Sort by Progress</button>
+      {/* ── Performance History Chart ──────────────────────────────── */}
+      <section className="card p-5">
+        <div className="flex justify-between items-center mb-4">
+          <div>
+            <h2 className="text-heading" style={{ fontSize: '1.05rem' }}>6-Month Performance Trend</h2>
+            <p className="text-caption">Your monthly average score compared against cohort benchmark.</p>
           </div>
-          <div className="flex flex-col gap-5">
-            {COURSE_PROGRESS.sort((a,b) => b.progress - a.progress).map((course) => (
-              <div key={course.id} className="flex flex-col gap-2">
-                <div className="flex justify-between items-start">
-                  <div className="flex flex-col">
-                    <h4 className="text-body font-medium">{course.title}</h4>
-                    <span className="text-xs text-[var(--text-secondary)]">Last active {course.lastActive}</span>
+          <span className="badge badge-green">+22% Improvement</span>
+        </div>
+
+        <div style={{ width: '100%', height: 230 }}>
+          <ResponsiveContainer width="100%" height="100%">
+            <AreaChart data={PERFORMANCE_OVER_TIME} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+              <defs>
+                <linearGradient id="colorProgScore" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%" stopColor={chartTheme.primaryColor} stopOpacity={0.3} />
+                  <stop offset="95%" stopColor={chartTheme.primaryColor} stopOpacity={0.0} />
+                </linearGradient>
+              </defs>
+              <CartesianGrid stroke={chartTheme.grid.stroke} strokeDasharray={chartTheme.grid.strokeDasharray} vertical={false} />
+              <XAxis dataKey="month" tick={chartTheme.xAxis} axisLine={false} tickLine={false} />
+              <YAxis domain={[40, 100]} tick={chartTheme.yAxis} axisLine={false} tickLine={false} />
+              <Tooltip contentStyle={chartTheme.tooltip.contentStyle} labelStyle={chartTheme.tooltip.labelStyle} />
+              <Area type="monotone" dataKey="score" stroke={chartTheme.primaryColor} strokeWidth={2.5} fillOpacity={1} fill="url(#colorProgScore)" name="Your Score" />
+              <Area type="monotone" dataKey="avg" stroke={theme === 'dark' ? '#616b7c' : '#9ca3af'} strokeWidth={1.8} strokeDasharray="4 4" fill="none" name="Cohort Average" />
+            </AreaChart>
+          </ResponsiveContainer>
+        </div>
+      </section>
+
+      {/* ── Course Progress & Skills Grid ──────────────────────────── */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Course Completion Breakdown */}
+        <section className="card p-5">
+          <h2 className="text-heading mb-4" style={{ fontSize: '1.05rem' }}>Course Completion Status</h2>
+          <div className="flex flex-col gap-4">
+            {courseBreakdown.map((c) => (
+              <div key={c.courseId}>
+                <div className="flex justify-between items-center text-caption mb-1.5">
+                  <span className="font-medium text-[var(--text-primary)]">{c.courseTitle}</span>
+                  <div className="flex items-center gap-2">
+                    <span className="text-[var(--text-muted)] text-[11px]">{c.completedLessons}/{c.totalLessons}</span>
+                    <span className="font-mono font-semibold text-[var(--accent-green)]">{c.progressPercentage}%</span>
                   </div>
-                  <span className="text-sm font-semibold">{course.progress}%</span>
                 </div>
-                <div className="w-full bg-[var(--bg-elevated)] h-2 rounded-full overflow-hidden">
-                  <div 
-                    className="h-full rounded-full bg-[var(--accent-blue)] transition-all duration-1000" 
-                    style={{ width: `${course.progress}%` }}
-                  ></div>
+                <div className="progress-track" style={{ height: 6 }}>
+                  <div className="progress-fill" style={{ width: `${c.progressPercentage}%` }} />
                 </div>
               </div>
             ))}
           </div>
         </section>
 
-        {/* Skill Performance */}
-        <section className="card flex flex-col gap-5">
-          <h2 className="text-title font-semibold flex items-center gap-2">
-            <TrendingUp className="w-5 h-5 text-[var(--accent-green)]" /> Skill Performance
-          </h2>
-          <div className="flex flex-col gap-4 flex-1 justify-center">
-            {SUBJECT_PERFORMANCE.map((subject, idx) => (
-              <div key={idx} className="flex flex-col gap-1.5">
-                <div className="flex justify-between items-center text-sm">
-                  <span className="font-medium">{subject.subject}</span>
-                  <span className="font-semibold text-[var(--accent-green)]">{subject.score}%</span>
+        {/* Skill Proficiencies */}
+        <section className="card p-5">
+          <h2 className="text-heading mb-4" style={{ fontSize: '1.05rem' }}>Core Competencies</h2>
+          <div className="flex flex-col gap-4">
+            {subjectProficiency.map((sub, i) => (
+              <div key={i}>
+                <div className="flex justify-between items-center text-caption mb-1.5">
+                  <div>
+                    <span className="font-medium text-[var(--text-primary)]">{sub.subject}</span>
+                    <span className="text-caption ml-2" style={{ color: 'var(--text-muted)' }}>({sub.course})</span>
+                  </div>
+                  <span className="font-mono font-semibold" style={{ color: sub.score >= 80 ? 'var(--accent-green)' : 'var(--text-secondary)' }}>
+                    {sub.score}%
+                  </span>
                 </div>
-                <div className="w-full bg-[var(--bg-elevated)] h-2.5 rounded-full overflow-hidden">
+                <div className="progress-track" style={{ height: 6 }}>
                   <div 
-                    className="h-full rounded-full bg-[var(--accent-green)]" 
-                    style={{ width: `${subject.score}%` }}
-                  ></div>
+                    className="progress-fill" 
+                    style={{ 
+                      width: `${sub.score}%`,
+                      background: sub.score >= 85 ? 'var(--accent-green)' : sub.score >= 70 ? 'var(--accent-blue)' : 'var(--accent-purple)'
+                    }} 
+                  />
                 </div>
               </div>
             ))}
           </div>
         </section>
       </div>
-
-      {/* Performance Over Time Chart */}
-      <section className="card flex flex-col gap-4 delay-200">
-        <h2 className="text-title font-semibold">Performance History</h2>
-        <div className="h-80 w-full mt-4">
-          <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={PERFORMANCE_OVER_TIME} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
-              <defs>
-                <linearGradient id="colorScore2" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="var(--accent-purple)" stopOpacity={0.3}/>
-                  <stop offset="95%" stopColor="var(--accent-purple)" stopOpacity={0}/>
-                </linearGradient>
-              </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
-              <XAxis dataKey="month" stroke="var(--text-secondary)" fontSize={12} tickLine={false} axisLine={false} />
-              <YAxis stroke="var(--text-secondary)" fontSize={12} tickLine={false} axisLine={false} />
-              <Tooltip 
-                contentStyle={{ backgroundColor: 'var(--bg-elevated)', borderColor: 'var(--border)', color: 'var(--text-primary)', borderRadius: '8px' }}
-                itemStyle={{ color: 'var(--text-primary)' }}
-              />
-              <Area type="monotone" dataKey="avg" name="Class Average" stroke="var(--text-muted)" fill="transparent" strokeWidth={2} strokeDasharray="4 4" />
-              <Area type="monotone" dataKey="score" name="Your Score" stroke="var(--accent-purple)" fillOpacity={1} fill="url(#colorScore2)" strokeWidth={3} />
-            </AreaChart>
-          </ResponsiveContainer>
-        </div>
-      </section>
     </div>
   );
 }
+
+export { StudentProgress };

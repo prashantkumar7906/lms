@@ -3,8 +3,8 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { Sidebar } from './Sidebar';
 import { Topbar } from './Topbar';
 import { Menu, X } from 'lucide-react';
+import { BRANDING } from '../../config/branding';
 
-// Page title mapping with rich breadcrumbs
 const PAGE_TITLES: Record<string, { title: string; breadcrumb?: { label: string; path?: string }[] }> = {
   '/student/dashboard':    { title: 'Student Dashboard', breadcrumb: [{ label: 'Student', path: '/student/dashboard' }, { label: 'Dashboard' }] },
   '/student/courses':      { title: 'My Courses & Curriculums', breadcrumb: [{ label: 'Student', path: '/student/dashboard' }, { label: 'Courses' }] },
@@ -29,9 +29,7 @@ const PAGE_TITLES: Record<string, { title: string; breadcrumb?: { label: string;
 };
 
 function getPageMeta(pathname: string) {
-  // Exact match first
   if (PAGE_TITLES[pathname]) return PAGE_TITLES[pathname];
-  // Partial match for course details etc.
   for (const [key, value] of Object.entries(PAGE_TITLES)) {
     if (pathname.startsWith(key + '/')) {
       return {
@@ -40,7 +38,7 @@ function getPageMeta(pathname: string) {
       };
     }
   }
-  return { title: 'EduFlow LMS', breadcrumb: [{ label: 'Home', path: '/' }, { label: 'Portal' }] };
+  return { title: 'EduFlow LMS', breadcrumb: [{ label: 'Portal', path: '/' }, { label: 'Dashboard' }] };
 }
 
 export function AppShell() {
@@ -51,9 +49,8 @@ export function AppShell() {
 
   const pageMeta = getPageMeta(location.pathname);
 
-  // Sync document title on portal routes
   useEffect(() => {
-    document.title = `${pageMeta.title} | EduFlow LMS`;
+    document.title = `${pageMeta.title} | ${BRANDING.name}`;
   }, [pageMeta.title]);
 
   useEffect(() => {
@@ -63,34 +60,33 @@ export function AppShell() {
     return () => window.removeEventListener('resize', check);
   }, []);
 
-  // Close mobile drawer on route change
   useEffect(() => {
     setMobileOpen(false);
   }, [location.pathname]);
 
   return (
     <div style={{ display: 'flex', height: '100vh', overflow: 'hidden', background: 'var(--bg-base)' }}>
-      {/* Mobile overlay */}
+      {/* Mobile Drawer Overlay */}
       {isMobile && mobileOpen && (
         <div
           onClick={() => setMobileOpen(false)}
           style={{
             position: 'fixed',
             inset: 0,
-            background: 'rgba(5, 9, 18, 0.8)',
-            zIndex: 30,
-            backdropFilter: 'blur(2px)',
+            background: 'rgba(5, 9, 18, 0.85)',
+            zIndex: 35,
+            backdropFilter: 'blur(3px)',
           }}
         />
       )}
 
-      {/* Sidebar */}
+      {/* Sidebar Navigation */}
       <div
         style={
           isMobile
             ? {
                 position: 'fixed',
-                left: mobileOpen ? 0 : -240,
+                left: mobileOpen ? 0 : -250,
                 top: 0,
                 bottom: 0,
                 zIndex: 40,
@@ -102,22 +98,29 @@ export function AppShell() {
         <Sidebar collapsed={isMobile ? false : collapsed} onCollapse={setCollapsed} />
       </div>
 
-      {/* Main area */}
+      {/* Main View Area */}
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0, overflow: 'hidden' }}>
-        {/* Mobile hamburger */}
+        {/* Mobile Hamburger Button */}
         {isMobile && (
           <div
             style={{
-              position: 'absolute',
+              position: 'fixed',
               top: 14,
               left: 14,
-              zIndex: 11,
+              zIndex: 30,
             }}
           >
             <button
               onClick={() => setMobileOpen(p => !p)}
               className="btn btn-ghost btn-sm"
-              style={{ padding: 8, borderRadius: 10, background: 'var(--bg-elevated)', border: '1px solid var(--border)' }}
+              style={{
+                padding: 7,
+                borderRadius: 8,
+                background: 'var(--bg-elevated)',
+                border: '1px solid var(--border)',
+                color: 'var(--text-primary)',
+              }}
+              aria-label="Toggle navigation"
             >
               {mobileOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
@@ -126,12 +129,12 @@ export function AppShell() {
 
         <Topbar pageTitle={pageMeta.title} breadcrumb={pageMeta.breadcrumb} />
 
-        {/* Page content */}
+        {/* Scrollable Page Content */}
         <main
           style={{
             flex: 1,
             overflowY: 'auto',
-            padding: isMobile ? '20px 16px' : '28px 28px',
+            padding: isMobile ? '16px 14px 28px' : '24px 28px 40px',
           }}
         >
           <Outlet />

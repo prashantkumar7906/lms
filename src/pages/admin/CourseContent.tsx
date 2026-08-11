@@ -1,206 +1,163 @@
 import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Plus, GripVertical, ChevronRight, ChevronDown, Video, FileText, HelpCircle, Save, X, Eye } from 'lucide-react';
+import {
+  Plus, Trash2, GripVertical, ChevronDown, ChevronRight,
+  BookOpen, Video, Code, FileText, CheckCircle2, Save, ArrowLeft, Check
+} from 'lucide-react';
 import { COURSES } from '../../data/mockCourses';
 
-export default function CourseContent() {
+export default function AdminCourseContent() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const course = COURSES.find(c => c.id === id) || COURSES[0];
-  
-  // Expanded state for units
-  const [expandedUnits, setExpandedUnits] = useState<Record<string, boolean>>({
-    'u1': true
-  });
-  
-  const [selectedLesson, setSelectedLesson] = useState<any>(null);
 
-  const toggleUnit = (unitId: string) => {
-    setExpandedUnits(prev => ({
-      ...prev,
-      [unitId]: !prev[unitId]
-    }));
+  const [units, setUnits] = useState(course.units || []);
+  const [selectedLesson, setSelectedLesson] = useState<any>(course.units?.[0]?.lessons?.[0] || null);
+  const [saved, setSaved] = useState(false);
+
+  const handleSave = () => {
+    setSaved(true);
+    setTimeout(() => setSaved(false), 2000);
   };
-
-  const getIcon = (type: string) => {
-    switch(type) {
-      case 'video': return <Video size={16} className="text-blue-400" />;
-      case 'reading': return <FileText size={16} className="text-green-400" />;
-      case 'quiz': return <HelpCircle size={16} className="text-purple-400" />;
-      default: return <FileText size={16} />;
-    }
-  };
-
-  // Mock modules data structure
-  const modules = [
-    {
-      id: 'u1',
-      title: 'Module 1: Introduction',
-      lessons: [
-        { id: 'l1', title: 'Welcome to the Course', type: 'video', duration: '5 min' },
-        { id: 'l2', title: 'Syllabus and Requirements', type: 'reading', duration: '10 min' },
-        { id: 'l3', title: 'Initial Knowledge Check', type: 'quiz', duration: '15 min' }
-      ]
-    },
-    {
-      id: 'u2',
-      title: 'Module 2: Core Concepts',
-      lessons: [
-        { id: 'l4', title: 'Fundamentals Overview', type: 'video', duration: '20 min' },
-        { id: 'l5', title: 'Deep Dive: Mechanics', type: 'reading', duration: '30 min' }
-      ]
-    }
-  ];
 
   return (
-    <div className="flex flex-col h-[calc(100vh-4rem)]">
-      {/* Header */}
-      <header className="bg-[var(--bg-surface)] border-b px-6 py-4 flex justify-between items-center shrink-0" style={{ borderColor: 'var(--border)' }}>
-        <div className="flex items-center gap-4">
-          <button onClick={() => navigate('/admin/courses')} className="p-2 hover:bg-[var(--bg-elevated)] rounded-full transition-colors">
-            <ArrowLeft size={20} />
+    <div className="animate-fade-in flex flex-col gap-6 w-full max-w-7xl mx-auto pb-10">
+      {/* ── Page Header ────────────────────────────────────────────── */}
+      <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <button 
+            onClick={() => navigate('/admin/courses')}
+            className="btn btn-ghost btn-sm"
+            style={{ padding: 6 }}
+          >
+            <ArrowLeft size={16} />
           </button>
           <div>
-            <div className="text-xs text-secondary font-mono mb-1">{course.code}</div>
-            <h1 className="text-xl font-bold">{course.title} Content</h1>
+            <div className="flex items-center gap-2">
+              <span className="badge badge-grey font-mono">{course.code}</span>
+              <h1 className="text-display" style={{ fontSize: '1.5rem', color: 'var(--text-primary)' }}>{course.title}</h1>
+            </div>
+            <p className="text-subhead" style={{ marginTop: 2 }}>Curriculum Structure & Lesson Content Editor</p>
           </div>
         </div>
+
         <div className="flex gap-3">
-          <button className="btn btn-ghost flex items-center gap-2">
-            <Eye size={18} /> Preview
-          </button>
-          <button className="btn btn-primary flex items-center gap-2">
-            <Plus size={18} /> Add Unit
+          <button onClick={handleSave} className="btn btn-primary btn-sm flex items-center gap-2">
+            {saved ? <><Check size={14} /> Saved!</> : <><Save size={14} /> Publish Changes</>}
           </button>
         </div>
       </header>
 
-      {/* Main Layout */}
-      <div className="flex flex-1 overflow-hidden">
+      {/* ── Editor Layout (2 Columns) ──────────────────────────────── */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         
-        {/* Left Sidebar - Curriculum Tree */}
-        <div className="w-1/3 min-w-[300px] border-r flex flex-col bg-[var(--bg-surface)]" style={{ borderColor: 'var(--border)' }}>
-          <div className="p-4 border-b font-medium text-secondary" style={{ borderColor: 'var(--border)' }}>
-            Curriculum Structure
+        {/* Left: Curriculum Hierarchy Tree */}
+        <section className="card p-4 flex flex-col gap-4">
+          <div className="flex justify-between items-center pb-3 border-b border-[var(--border)]">
+            <h3 className="text-heading" style={{ fontSize: '1rem' }}>Curriculum Tree</h3>
+            <button className="btn btn-secondary btn-sm" style={{ padding: '3px 8px', fontSize: '0.75rem' }}>
+              <Plus size={13} /> Add Unit
+            </button>
           </div>
-          <div className="flex-1 overflow-y-auto p-4 space-y-4">
-            {modules.map((mod) => (
-              <div key={mod.id} className="card bg-[var(--bg-base)] border border-[var(--border)] overflow-hidden">
-                {/* Unit Header */}
-                <div 
-                  className="flex items-center gap-2 p-3 bg-[var(--bg-elevated)] cursor-pointer hover:bg-[var(--bg-hover)] transition-colors select-none"
-                  onClick={() => toggleUnit(mod.id)}
-                >
-                  <GripVertical size={16} className="text-secondary cursor-grab opacity-50 hover:opacity-100" />
-                  {expandedUnits[mod.id] ? <ChevronDown size={18} /> : <ChevronRight size={18} />}
-                  <span className="font-medium flex-1">{mod.title}</span>
+
+          <div className="flex flex-col gap-3 overflow-y-auto" style={{ maxHeight: 600 }}>
+            {units.map((unit, uIdx) => (
+              <div key={unit.id || uIdx} className="card p-3 bg-[var(--bg-elevated)] border-[var(--border)]">
+                <div className="flex items-center justify-between font-semibold text-body text-[var(--text-primary)] mb-2">
+                  <span>Unit {uIdx + 1}: {unit.title}</span>
                 </div>
-                
-                {/* Lessons */}
-                {expandedUnits[mod.id] && (
-                  <div className="p-2 space-y-1">
-                    {mod.lessons.map(lesson => (
-                      <div 
-                        key={lesson.id}
+
+                <div className="flex flex-col gap-1 pl-2 border-l border-[var(--border-light)]">
+                  {(unit.lessons || []).map((lesson, lIdx) => {
+                    const isSelected = selectedLesson?.id === lesson.id;
+                    return (
+                      <div
+                        key={lesson.id || lIdx}
                         onClick={() => setSelectedLesson(lesson)}
-                        className={`flex items-center gap-3 p-2.5 rounded-lg cursor-pointer transition-colors ${
-                          selectedLesson?.id === lesson.id 
-                            ? 'bg-[var(--accent-blue)]/10 text-primary' 
-                            : 'hover:bg-[var(--bg-elevated)] text-secondary hover:text-primary'
-                        }`}
-                        style={{ borderLeft: selectedLesson?.id === lesson.id ? '3px solid var(--accent-blue)' : '3px solid transparent' }}
+                        className="p-2 rounded-md flex items-center justify-between text-caption cursor-pointer transition-colors"
+                        style={{
+                          background: isSelected ? 'rgba(57,168,65,0.15)' : 'transparent',
+                          color: isSelected ? 'var(--accent-green)' : 'var(--text-secondary)',
+                          fontWeight: isSelected ? 600 : 400,
+                        }}
                       >
-                        <GripVertical size={14} className="opacity-30 cursor-grab" />
-                        {getIcon(lesson.type)}
-                        <span className="text-sm truncate flex-1">{lesson.title}</span>
-                        <span className="text-xs opacity-50">{lesson.duration}</span>
+                        <span className="truncate">{lesson.title}</span>
+                        <span className="badge badge-grey font-mono" style={{ fontSize: '0.625rem' }}>{lesson.type}</span>
                       </div>
-                    ))}
-                    <button className="w-full text-left p-2.5 text-sm text-secondary hover:text-[var(--accent-blue)] flex items-center gap-2 transition-colors mt-2">
-                      <Plus size={16} /> Add Lesson
-                    </button>
-                  </div>
-                )}
+                    );
+                  })}
+                </div>
               </div>
             ))}
           </div>
-        </div>
+        </section>
 
-        {/* Right Content - Editor */}
-        <div className="flex-1 bg-[var(--bg-base)] flex flex-col overflow-hidden">
+        {/* Right: Lesson Workspace Editor */}
+        <section className="lg:col-span-2 card p-6 flex flex-col gap-5">
           {selectedLesson ? (
-            <div className="flex-1 flex flex-col animate-fade-in overflow-y-auto">
-              <div className="p-8 max-w-4xl mx-auto w-full space-y-6">
-                <div className="flex justify-between items-center border-b pb-4" style={{ borderColor: 'var(--border)' }}>
-                  <h2 className="text-2xl font-bold">Edit Lesson</h2>
-                  <div className="flex gap-2">
-                    <button className="btn btn-ghost" onClick={() => setSelectedLesson(null)}>Cancel</button>
-                    <button className="btn btn-primary flex items-center gap-2">
-                      <Save size={18} /> Save Changes
-                    </button>
-                  </div>
+            <>
+              <div className="border-b border-[var(--border)] pb-3 flex justify-between items-start">
+                <div>
+                  <span className="text-caption font-semibold text-[var(--text-muted)]">Editing Lesson</span>
+                  <h2 className="text-title" style={{ fontSize: '1.25rem' }}>{selectedLesson.title}</h2>
+                </div>
+                <span className="badge badge-green">{selectedLesson.type}</span>
+              </div>
+
+              <div className="flex flex-col gap-4">
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-label" style={{ color: 'var(--text-secondary)' }}>Lesson Title</label>
+                  <input
+                    type="text"
+                    value={selectedLesson.title}
+                    onChange={e => setSelectedLesson({ ...selectedLesson, title: e.target.value })}
+                    className="input-field"
+                  />
                 </div>
 
-                <div className="space-y-5">
-                  <div>
-                    <label className="block text-sm font-medium mb-1.5 text-secondary">Lesson Title</label>
-                    <input 
-                      type="text" 
-                      className="input-field w-full text-lg font-medium" 
-                      defaultValue={selectedLesson.title} 
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="flex flex-col gap-1.5">
+                    <label className="text-label" style={{ color: 'var(--text-secondary)' }}>Content Type</label>
+                    <select
+                      value={selectedLesson.type}
+                      onChange={e => setSelectedLesson({ ...selectedLesson, type: e.target.value })}
+                      className="input-field"
+                    >
+                      <option value="code">Code Lab</option>
+                      <option value="reading">Lecture Reading</option>
+                      <option value="video">Video Stream</option>
+                      <option value="quiz">Interactive Quiz</option>
+                    </select>
+                  </div>
+                  <div className="flex flex-col gap-1.5">
+                    <label className="text-label" style={{ color: 'var(--text-secondary)' }}>Estimated Duration</label>
+                    <input
+                      type="text"
+                      value={selectedLesson.duration || '20 min'}
+                      onChange={e => setSelectedLesson({ ...selectedLesson, duration: e.target.value })}
+                      className="input-field"
                     />
                   </div>
+                </div>
 
-                  <div className="grid grid-cols-2 gap-6">
-                    <div>
-                      <label className="block text-sm font-medium mb-1.5 text-secondary">Content Type</label>
-                      <select className="input-field w-full bg-[var(--bg-base)]" defaultValue={selectedLesson.type}>
-                        <option value="video">Video Lecture</option>
-                        <option value="reading">Reading Material</option>
-                        <option value="quiz">Interactive Quiz</option>
-                        <option value="assignment">Assignment</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium mb-1.5 text-secondary">Estimated Duration</label>
-                      <input 
-                        type="text" 
-                        className="input-field w-full" 
-                        defaultValue={selectedLesson.duration} 
-                      />
-                    </div>
-                  </div>
-
-                  <div className="pt-4">
-                    <label className="block text-sm font-medium mb-1.5 text-secondary">Lesson Content</label>
-                    <div className="border rounded-lg overflow-hidden flex flex-col" style={{ borderColor: 'var(--border)', minHeight: '400px' }}>
-                      {/* Fake rich text toolbar */}
-                      <div className="bg-[var(--bg-elevated)] p-2 border-b flex gap-2" style={{ borderColor: 'var(--border)' }}>
-                        {['B', 'I', 'U', 'H1', 'H2', 'Link', 'Image'].map(tool => (
-                          <button key={tool} className="px-3 py-1 text-sm rounded hover:bg-[var(--bg-hover)] text-secondary">
-                            {tool}
-                          </button>
-                        ))}
-                      </div>
-                      <textarea 
-                        className="flex-1 w-full p-4 bg-[var(--bg-base)] text-primary resize-none outline-none"
-                        defaultValue="Enter your lesson content here. You can use markdown or the rich text editor to format your text, add images, and embed videos."
-                      />
-                    </div>
-                  </div>
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-label" style={{ color: 'var(--text-secondary)' }}>Markdown & Code Content</label>
+                  <textarea
+                    rows={12}
+                    className="code-block w-full resize-none p-4"
+                    style={{ outline: 'none' }}
+                    defaultValue={`# ${selectedLesson.title}\n\nComprehensive architectural overview and core concepts.\n\n\`\`\`python\ndef initialize_pipeline():\n    print("Pipeline online.")\n\`\`\``}
+                  />
                 </div>
               </div>
-            </div>
+            </>
           ) : (
-            <div className="flex-1 flex flex-col items-center justify-center text-secondary p-8 text-center animate-fade-in">
-              <div className="w-24 h-24 rounded-full bg-[var(--bg-elevated)] flex items-center justify-center mb-6">
-                <FileText size={40} className="opacity-50" />
-              </div>
-              <h3 className="text-xl font-bold text-primary mb-2">Select a lesson to edit</h3>
-              <p className="max-w-md">Choose a lesson from the curriculum outline on the left to edit its content, or click 'Add Unit' to create new sections.</p>
+            <div className="p-12 text-center text-[var(--text-muted)]">
+              Select a lesson from the curriculum tree to edit its instructions and code.
             </div>
           )}
-        </div>
+        </section>
+
       </div>
     </div>
   );
